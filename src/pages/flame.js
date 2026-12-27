@@ -56,6 +56,8 @@ const state = {
   shareDim: 'product',
   shareScope: 'overall',
   shareHighlight: null, // { key, scope, dim, camp, ids, label }
+  activeWave: null, // evolution wave id currently selected
+  waveHighlight: null, // { ids: [...], waveId }
   watchOpen: null, // null = auto, boolean = user choice
   drawerOpen: false,
   lastFocus: null,
@@ -92,12 +94,285 @@ function eventPassesFilter(event) {
   return true;
 }
 
+// Keep registered-mark tokens (e.g. 穆优达® / （穆优达®）) from breaking across lines.
+const REG_MARK_TOKEN = /([（(]?[^\s（）()<>]*®[）)]?)/g;
+
+function protectRegisteredMarks(escapedText) {
+  return escapedText.replace(REG_MARK_TOKEN, '<span class="glp-nowrap">$1</span>');
+}
+
 function isCardHighlighted(p) {
-  const h = state.shareHighlight;
+  const h = state.shareHighlight || state.waveHighlight;
   if (!h) return false;
   if (Array.isArray(h.ids) && h.ids.includes(p.id)) return true;
   if (h.camp && p.camp === h.camp) return true;
   return false;
+}
+
+function isAnyHighlightActive() {
+  return Boolean(state.shareHighlight || state.waveHighlight);
+}
+
+/* ─── Rising embers (hero top only, motion-safe) ─── */
+function initEmbers() {
+  const host = document.getElementById('glpEmbers');
+  if (!host) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return; // static background only — no particles
+
+  const count = window.innerWidth < 640 ? 10 : 18;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i += 1) {
+    const ember = document.createElement('span');
+    ember.className = 'glp-ember';
+    ember.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+    const size = (2 + Math.random() * 2).toFixed(1);
+    ember.style.width = `${size}px`;
+    ember.style.height = `${size}px`;
+    ember.style.animationDuration = `${(9 + Math.random() * 9).toFixed(1)}s`;
+    ember.style.animationDelay = `${(-Math.random() * 16).toFixed(1)}s`;
+    ember.style.setProperty('--ember-alpha', (0.10 + Math.random() * 0.10).toFixed(2));
+    ember.style.setProperty('--ember-drift', `${((Math.random() - 0.35) * 44).toFixed(0)}px`);
+    frag.appendChild(ember);
+  }
+  host.appendChild(frag);
+}
+
+/* ─── Four waves: ceiling-jump curve + cards ─── */
+function curveY(pct) {
+  // 10% → y150, 30% → y50 (5px per percentage point)
+  return 150 - ((pct - 10) / 20) * 100;
+}
+
+function renderCurve(data) {
+  const host = document.getElementById('glpCurve');
+  const waves = data?.evolution_waves;
+  if (!host || !Array.isArray(waves) || waves.length < 4) return;
+
+  // Pixel-fluid layout: 1 user unit = 1 css px, so label sizes stay readable
+  // at every viewport instead of shrinking with the SVG.
+  const padX = parseFloat(getComputedStyle(host).paddingLeft) + parseFloat(getComputedStyle(host).paddingRight);
+  const W = Math.max(Math.round(host.clientWidth - padX), 300);
+  const wide = W >= 700;
+  const leftPad = wide ? 70 : 16;
+  const rightPad = 20;
+  const usable = W - leftPad - rightPad;
+  const cell = usable / 4;
+  const xs = [0, 1, 2, 3].map((i) => Math.round(leftPad + cell * (i + 0.5)));
+  const H = wide ? 232 : 218;
+  const baseline = 170;
+  const titleY = 188;
+  const windowY = 204;
+
+  const fs = wide
+    ? { value: 15, wave: 11.5, title: 13, window: 11, note: 10.5, axis: 12 }
+    : { value: 13, wave: 10.5, title: 11.5, window: 10, note: 10, axis: 11 };
+
+  const ys = waves.map((w) => curveY(Number(w.ceiling_pct) || 10));
+  const [y1, y2, y3, y4] = ys;
+
+  const solidPath = `M${xs[0]} ${y1} C${xs[0] + (xs[1] - xs[0]) * 0.42} ${y1}, ${xs[1] - (xs[1] - xs[0]) * 0.42} ${y2}, ${xs[1]} ${y2}`
+    + ` C${xs[1] + (xs[2] - xs[1]) * 0.42} ${y2}, ${xs[2] - (xs[2] - xs[1]) * 0.42} ${y3}, ${xs[2]} ${y3}`;
+  const oralPath = `M${xs[2]} ${y3} C${xs[2] + (xs[3] - xs[2]) * 0.42} ${y3}, ${xs[3] - (xs[3] - xs[2]) * 0.42} ${y4}, ${xs[3]} ${y4}`;
+  const areaPath = `${solidPath} L${xs[2]} ${baseline} L${xs[0]} ${baseline} Z`;
+
+  const gridPcts = [10, 20, 30];
+  const gridHtml = gridPcts.map((pct) => {
+    const y = curveY(pct);
+    const label = wide
+      ? `<text x="${leftPad - 12}" y="${y + 4}" text-anchor="end" fill="#8f8378" font-size="${fs.axis}">${pct}%</text>`
+      : '';
+    return `<line x1="${wide ? leftPad - 4 : 8}" y1="${y}" x2="${W - 8}" y2="${y}" stroke="rgba(245,209,136,0.13)" stroke-dasharray="4 6"/>${label}`;
+  }).join('\n  ');
+
+  const nodesHtml = waves.map((w, i) => {
+    const x = xs[i];
+    const y = ys[i];
+    const isOral = i === 3;
+    const dotFill = w.color || '#f0821e';
+    const valueY = y - 16;
+    const waveY = valueY - (wide ? 17 : 15);
+    const half = Math.min(cell / 2, 90);
+    return `<g class="glp-curve-node" data-wave="${escapeHtml(w.id)}" role="button" tabindex="0"
+      aria-label="${escapeHtml(`${w.wave} ${w.title}，${w.ceiling_label}，点击筛选下方对应赛道`)}">
+    <rect class="glp-node-hit" x="${Math.max(0, x - half)}" y="6" width="${half * 2}" height="${H - 12}" rx="8"/>
+    <circle cx="${x}" cy="${y}" r="13" fill="${dotFill}" opacity="0.16"/>
+    <circle class="glp-node-dot" cx="${x}" cy="${y}" r="7" fill="${dotFill}" stroke="#0e0b09" stroke-width="2"/>
+    <text x="${x}" y="${valueY}" text-anchor="middle" fill="#f5d188" font-size="${fs.value}" font-weight="700">${escapeHtml(w.node_label)}</text>
+    <text x="${x}" y="${waveY}" text-anchor="middle" fill="#b5a89b" font-size="${fs.wave}">${escapeHtml(w.wave)}</text>
+    <text x="${x}" y="${titleY}" text-anchor="middle" fill="#f5f0ea" font-size="${fs.title}" font-weight="600">${escapeHtml(w.title)}</text>
+    <text x="${x}" y="${windowY}" text-anchor="middle" fill="#8f8378" font-size="${fs.window}">${escapeHtml(w.launch_window)}</text>
+    ${isOral && wide ? `<text x="${x}" y="${windowY + 15}" text-anchor="middle" fill="#8f8378" font-size="${fs.note}">虚线 = 便利性重构维度</text>` : ''}
+  </g>`;
+  }).join('\n  ');
+
+  // Fade the area fill out just past the peak so there is no hard vertical edge.
+  const fadeEnd = Math.min((xs[2] + 4) / W, 1);
+  const fadeStart = Math.max((xs[2] - 90) / W, 0);
+  const areaMask = `
+    <linearGradient id="glpAreaFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="${fadeStart.toFixed(4)}" stop-color="#ffffff"/>
+      <stop offset="${fadeEnd.toFixed(4)}" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="glpAreaMask">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="url(#glpAreaFadeG)"/>
+    </mask>`;
+
+  host.innerHTML = `
+<svg class="glp-curve-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" role="img"
+  aria-label="GLP-1 四大浪潮减重天花板演进曲线：单靶点 ~15%、双靶点 22.5%、三靶点复方 28.9%、口服 11–16.6%">
+  <defs>
+    <linearGradient id="glpCurveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0603c"/>
+      <stop offset="42%" stop-color="#f0862e"/>
+      <stop offset="74%" stop-color="#f2b44f"/>
+      <stop offset="100%" stop-color="#f5d188"/>
+    </linearGradient>
+    <linearGradient id="glpCurveArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0862e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f0862e" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glpCurveGlow" x="-8%" y="-40%" width="116%" height="180%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    ${areaMask}
+  </defs>
+  ${gridHtml}
+  <path d="${areaPath}" fill="url(#glpCurveArea)" mask="url(#glpAreaMask)"/>
+  <path d="${solidPath}" fill="none" stroke="url(#glpCurveStroke)" stroke-width="3.5"
+    stroke-linecap="round" filter="url(#glpCurveGlow)"/>
+  <path d="${oralPath}" fill="none" stroke="#f2b44f" stroke-width="2.6" stroke-dasharray="7 7"
+    stroke-linecap="round" opacity="0.9"/>
+  <line x1="${wide ? leftPad - 4 : 8}" y1="${baseline}" x2="${W - 8}" y2="${baseline}" stroke="rgba(255,255,255,0.10)"/>
+  ${nodesHtml}
+</svg>`;
+
+  host.querySelectorAll('.glp-curve-node').forEach((node) => {
+    const waveId = node.getAttribute('data-wave');
+    node.addEventListener('click', () => activateWave(waveId));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateWave(waveId);
+      }
+    });
+  });
+
+  syncWaveUi();
+}
+
+function renderWaveCards(data) {
+  const grid = document.getElementById('glpWaveGrid');
+  const waves = data?.evolution_waves;
+  if (!grid || !Array.isArray(waves)) return;
+
+  grid.innerHTML = waves.map((w) => `
+<button type="button" class="glp-wave-card" data-wave="${escapeHtml(w.id)}" aria-pressed="false" style="--wave-color:${escapeHtml(w.color || '#f0862e')}">
+  <span class="glp-wave-top">
+    <span class="glp-wave-badge">${escapeHtml(w.wave)}</span>
+    <span class="glp-wave-window">${escapeHtml(w.launch_window)}</span>
+  </span>
+  <span class="glp-wave-name">
+    <span class="glp-wave-title">${escapeHtml(w.title)}</span>
+    <span class="glp-wave-ceiling">${escapeHtml(w.ceiling_label)}</span>
+  </span>
+  <span class="glp-wave-sub">${escapeHtml(w.subtitle)}</span>
+  <span class="glp-wave-summary">${escapeHtml(w.summary)}</span>
+  <span class="glp-wave-cta">${w.filter ? `点击筛选「${FILTER_LABELS[w.filter] || ''}」` : '点击高亮对应赛道'} →</span>
+</button>`).join('');
+
+  grid.querySelectorAll('.glp-wave-card').forEach((card) => {
+    card.addEventListener('click', () => activateWave(card.getAttribute('data-wave')));
+  });
+}
+
+function syncWaveUi() {
+  const waves = state.data?.evolution_waves || [];
+  const active = state.activeWave;
+  const activeWave = waves.find((w) => w.id === active) || null;
+
+  document.querySelectorAll('.glp-wave-card').forEach((card) => {
+    const on = card.getAttribute('data-wave') === active;
+    card.classList.toggle('is-active', on);
+    card.setAttribute('aria-pressed', String(on));
+    const cta = card.querySelector('.glp-wave-cta');
+    if (cta) {
+      const w = waves.find((item) => item.id === card.getAttribute('data-wave'));
+      if (on) cta.textContent = '再次点击恢复「全部重点」 ↓';
+      else if (w) cta.textContent = `${w.filter ? `点击筛选「${FILTER_LABELS[w.filter] || ''}」` : '点击高亮对应赛道'} →`;
+    }
+  });
+  document.querySelectorAll('.glp-curve-node').forEach((node) => {
+    node.classList.toggle('is-active', node.getAttribute('data-wave') === active);
+  });
+
+  const status = document.getElementById('glpWaveStatus');
+  if (status) {
+    if (activeWave) {
+      const what = activeWave.filter
+        ? `已筛选「${FILTER_LABELS[activeWave.filter]}」`
+        : '已高亮下方对应卡片';
+      status.textContent = `${activeWave.wave} · ${activeWave.title} — ${what}`;
+      status.classList.add('is-active');
+    } else {
+      status.textContent = `当前：${FILTER_LABELS[state.filter]}`;
+      status.classList.remove('is-active');
+    }
+  }
+}
+
+function clearWave() {
+  state.activeWave = null;
+  state.waveHighlight = null;
+  setFilter('all');
+}
+
+function activateWave(waveId) {
+  const waves = state.data?.evolution_waves || [];
+  const wave = waves.find((w) => w.id === waveId);
+  if (!wave) return;
+
+  if (state.activeWave === waveId) {
+    clearWave();
+    return;
+  }
+
+  state.activeWave = waveId;
+  state.shareHighlight = null;
+  state.waveHighlight = null;
+  state.watchOpen = null;
+
+  // Waves link to the share/cards view — switch away from the timeline first
+  if (state.view !== 'share') setView('share');
+
+  if (wave.filter) {
+    setFilter(wave.filter, { keepWave: true });
+  } else {
+    state.filter = 'all';
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      const on = btn.getAttribute('data-filter') === 'all';
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    state.waveHighlight = { ids: Array.isArray(wave.highlight_ids) ? wave.highlight_ids : [], waveId };
+    const matchesWatch = (state.data?.products || []).some(
+      (p) => p.tier === 'watch' && isCardHighlighted(p),
+    );
+    if (matchesWatch) state.watchOpen = true;
+    renderSharePanel();
+    renderShareCards();
+    updateFilterSummary();
+  }
+
+  syncWaveUi();
+
+  const target = wave.scroll_target && document.getElementById(wave.scroll_target);
+  if (target) {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
 }
 
 /* ─── KPIs ─── */
@@ -192,6 +467,8 @@ function toggleShareHighlight(segId) {
   const { segments } = getCurrentShare();
   const seg = segments.find((s) => s.id === segId);
   if (!seg) return;
+  state.activeWave = null;
+  state.waveHighlight = null;
   const same = state.shareHighlight
     && state.shareHighlight.key === segId
     && state.shareHighlight.scope === state.shareScope
@@ -214,6 +491,7 @@ function toggleShareHighlight(segId) {
   }
   renderSharePanel();
   renderShareCards();
+  syncWaveUi();
 }
 
 /* ─── Cards ─── */
@@ -261,7 +539,7 @@ function renderCardBar(p) {
 function renderCard(p) {
   const camp = CAMP_META[p.camp] || CAMP_META.china;
   const highlighted = isCardHighlighted(p);
-  const muted = Boolean(state.shareHighlight) && !highlighted;
+  const muted = isAnyHighlightActive() && !highlighted;
   const cardMetric = p.card_metric || {
     value: p.metric_primary || '',
     unit: p.metric_unit || '',
@@ -428,7 +706,7 @@ function renderTimeline() {
   <span class="glp-tl-dot ${ev.status === 'expected' ? 'is-expected' : ''}" aria-hidden="true"></span>
   <span class="glp-tl-node-body">
     <span class="glp-tl-node-kicker">${escapeHtml(ev.dateLabel)} · ${escapeHtml(kind)}</span>
-    <span class="glp-tl-node-title">${escapeHtml(ev.title)}</span>
+    <span class="glp-tl-node-title">${protectRegisteredMarks(escapeHtml(ev.title))}</span>
   </span>
 </button>`;
       }).join('');
@@ -462,7 +740,7 @@ function showTooltip(ev, anchor) {
   const tip = document.getElementById('glpTooltip');
   if (!tip || state.drawerOpen) return;
   const expected = ev.status === 'expected';
-  tip.innerHTML = `<span class="glp-tooltip-title">${escapeHtml(ev.dateLabel)} · ${escapeHtml(ev.title)}${expected ? '（预期）' : ''}</span><span class="glp-tooltip-note">${escapeHtml(ev.note)}</span>`;
+  tip.innerHTML = `<span class="glp-tooltip-title">${escapeHtml(ev.dateLabel)} · ${protectRegisteredMarks(escapeHtml(ev.title))}${expected ? '（预期）' : ''}</span><span class="glp-tooltip-note">${escapeHtml(ev.note)}</span>`;
   tip.hidden = false;
 
   const rect = anchor.getBoundingClientRect();
@@ -629,10 +907,14 @@ function setView(view) {
   updateFilterSummary();
 }
 
-function setFilter(filter) {
+function setFilter(filter, { keepWave = false } = {}) {
   state.filter = FILTER_LABELS[filter] ? filter : 'all';
   state.shareHighlight = null;
   state.watchOpen = null;
+  if (!keepWave) {
+    state.waveHighlight = null;
+    state.activeWave = null;
+  }
   document.querySelectorAll('[data-filter]').forEach((btn) => {
     const active = btn.getAttribute('data-filter') === state.filter;
     btn.classList.toggle('is-active', active);
@@ -645,6 +927,7 @@ function setFilter(filter) {
     renderShareCards();
   }
   updateFilterSummary();
+  syncWaveUi();
 }
 
 /* ─── Sources ─── */
@@ -683,8 +966,11 @@ function bindEvents() {
       if (state.shareDim === dim) return;
       state.shareDim = dim;
       state.shareHighlight = null;
+      state.waveHighlight = null;
+      state.activeWave = null;
       renderSharePanel();
       renderShareCards();
+      syncWaveUi();
     });
   });
   document.querySelectorAll('[data-share-scope]').forEach((btn) => {
@@ -693,8 +979,11 @@ function bindEvents() {
       if (!state.data?.shareScenarios?.scopes?.[scope] || state.shareScope === scope) return;
       state.shareScope = scope;
       state.shareHighlight = null;
+      state.waveHighlight = null;
+      state.activeWave = null;
       renderSharePanel();
       renderShareCards();
+      syncWaveUi();
     });
   });
 
@@ -755,11 +1044,27 @@ function bindEvents() {
   // Hide tooltip on scroll
   window.addEventListener('scroll', hideTooltip, { passive: true });
   document.querySelector('.glp-timeline-scroll')?.addEventListener('scroll', hideTooltip, { passive: true });
+
+  // Curve layout is pixel-fluid — re-render it when the container width changes
+  let curveResizeTimer = 0;
+  let lastCurveWidth = 0;
+  window.addEventListener('resize', () => {
+    const host = document.getElementById('glpCurve');
+    if (!host) return;
+    const w = Math.round(host.clientWidth);
+    if (w === lastCurveWidth) return;
+    lastCurveWidth = w;
+    clearTimeout(curveResizeTimer);
+    curveResizeTimer = window.setTimeout(() => {
+      if (state.data) renderCurve(state.data);
+    }, 160);
+  }, { passive: true });
 }
 
 async function init() {
   mountSiteShell();
   bindEvents();
+  initEmbers();
 
   try {
     const resp = await fetch('/data/china-market.json');
@@ -774,6 +1079,9 @@ async function init() {
     if (footerUpdated) footerUpdated.textContent = data?.metadata?.last_updated || '2026-12-27';
 
     renderKpis(data);
+    renderCurve(data);
+    renderWaveCards(data);
+    syncWaveUi();
     renderSharePanel();
     renderShareCards();
     renderSources(data);

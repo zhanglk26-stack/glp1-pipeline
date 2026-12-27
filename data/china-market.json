@@ -43,6 +43,68 @@
       "badge": "全景"
     }
   ],
+  "evolution_waves": [
+    {
+      "id": "single_inject",
+      "wave": "浪潮 I",
+      "title": "单靶点注射",
+      "subtitle": "GLP-1R 基盘",
+      "launch_window": "2009 – 2026",
+      "ceiling_pct": 15,
+      "ceiling_label": "减重 ~15%",
+      "node_label": "~15%",
+      "color": "#dc5a35",
+      "filter": null,
+      "highlight_ids": ["semaglutide-inj", "ecnoglutide"],
+      "scroll_target": "heroesTitle",
+      "summary": "司美格鲁肽 STEP 68 周 ~15% 定义基盘；2026.03 核心专利到期、数据保护至 2027.04，此后仿制药放量把单靶点拉入普惠期。"
+    },
+    {
+      "id": "dual_inject",
+      "wave": "浪潮 II",
+      "title": "双靶点注射",
+      "subtitle": "GIP / GCG 协同",
+      "launch_window": "2024 – 2027",
+      "ceiling_pct": 22.5,
+      "ceiling_label": "减重 18.55–22.5%",
+      "node_label": "22.5%",
+      "color": "#f0821e",
+      "filter": null,
+      "highlight_ids": ["tirzepatide", "mazdutide", "hrs9531", "bgm0504", "ray1225", "survodutide"],
+      "scroll_target": "heroesTitle",
+      "summary": "替尔泊肽 2026.01 入医保执行（降价约 70%）引爆主升浪；玛仕度肽 2026.11 入新版医保，恒瑞 / 博瑞 2027 接力决战。"
+    },
+    {
+      "id": "next_gen",
+      "wave": "浪潮 III",
+      "title": "三靶点 · 复方",
+      "subtitle": "三受体 / Amylin 破限",
+      "launch_window": "2026 – 2028+",
+      "ceiling_pct": 28.9,
+      "ceiling_label": "减重 22.7–28.9%",
+      "node_label": "28.9%",
+      "color": "#f6c445",
+      "filter": "nextgen",
+      "highlight_ids": [],
+      "scroll_target": "nextgenTitle",
+      "summary": "Retatrutide TRIUMPH-5 头对头击败替尔泊肽，CagriSema 美国 2026.12 获批，UBT251 等国产三靶进入 III 期。"
+    },
+    {
+      "id": "oral",
+      "wave": "浪潮 IV",
+      "title": "口服破局",
+      "subtitle": "小分子 · 口服多肽",
+      "launch_window": "2024 – 2028+",
+      "ceiling_pct": 16.6,
+      "ceiling_label": "减重 11–16.6%",
+      "node_label": "11–16.6%",
+      "color": "#f79b4a",
+      "filter": "oral",
+      "highlight_ids": [],
+      "scroll_target": "heroOralGrid",
+      "summary": "Orforglipron 2026.11.12 中国获批，成为中国首个减重口服 GLP-1；HDM1002、HRS-7535 预计 2027 接力申报上市。"
+    }
+  ],
   "products": [
     {
       "id": "semaglutide-inj",

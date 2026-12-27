@@ -2,7 +2,7 @@
 import { escapeHtml } from './utils.js';
 
 export const NAV_ITEMS = [
-  { key: 'index', href: '/', label: '市场燃脂' },
+  { key: 'index', href: '/', label: '市场格局' },
   { key: 'pipeline', href: '/pipeline', label: '全部管线' },
   { key: 'competitor-analysis', href: '/competitor-analysis', label: '竞品分析' },
   { key: 'visualization', href: '/visualization', label: '气泡全景' },

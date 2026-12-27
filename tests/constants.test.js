@@ -198,6 +198,37 @@ describe('china-market.json integrity', () => {
     assert.ok(events.some((ev) => ev.status === 'expected'));
   });
 
+  it('defines four evolution waves whose ceilings and links match real product data', () => {
+    const waves = market.evolution_waves;
+    assert.ok(Array.isArray(waves) && waves.length === 4, 'exactly 4 evolution waves');
+    assert.deepEqual(waves.map((w) => w.id), ['single_inject', 'dual_inject', 'next_gen', 'oral']);
+    assert.deepEqual(waves.map((w) => w.node_label), ['~15%', '22.5%', '28.9%', '11–16.6%']);
+    const validFilters = new Set([null, 'all', 'duopoly', 'oral', 'nextgen']);
+    for (const w of waves) {
+      assert.ok(w.wave && w.title && w.launch_window && w.ceiling_label && w.summary, `missing copy on ${w.id}`);
+      assert.ok(w.color && /^#[0-9a-f]{6}$/i.test(w.color), `bad color on ${w.id}`);
+      assert.ok(validFilters.has(w.filter ?? null), `bad filter on ${w.id}`);
+      assert.ok(w.scroll_target, `missing scroll_target on ${w.id}`);
+      for (const id of w.highlight_ids || []) {
+        assert.ok(byId.has(id), `unknown highlight product ${id} on ${w.id}`);
+      }
+    }
+    // Numbers must match product efficacy data — no invented ceilings
+    assert.equal(byId.get('semaglutide-inj').efficacy_pct, 14.9); // ~15% benchmark
+    assert.equal(byId.get('tirzepatide').efficacy_pct, 22.5);
+    assert.equal(byId.get('retatrutide').efficacy_pct, 28.9);
+    assert.equal(byId.get('oral-semaglutide').efficacy_pct, 16.6);
+    assert.equal(byId.get('hrs-7535').efficacy_pct, 11.1);
+    // Oral wave must filter to the oral route; next_gen wave to nextgen tier
+    assert.equal(waves.find((w) => w.id === 'oral').filter, 'oral');
+    assert.equal(waves.find((w) => w.id === 'next_gen').filter, 'nextgen');
+    // The scroll targets must exist on the homepage
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
+    for (const w of waves) {
+      assert.ok(html.includes(`id="${w.scroll_target}"`), `scroll target ${w.scroll_target} missing from index.html`);
+    }
+  });
+
   it('keeps pipeline.json at 56 products and pipeline.html present', () => {
     const pipeline = JSON.parse(readFileSync(resolve(process.cwd(), 'data/pipeline.json'), 'utf-8'));
     assert.equal(pipeline.products.length, 56);
@@ -223,5 +254,11 @@ describe('site navigation', () => {
     assert.ok(hrefs.includes('/visualization'));
     assert.ok(hrefs.includes('/predictor'));
     assert.ok(hrefs.includes('/about'));
+  });
+
+  it('labels the homepage nav item 市场格局 (not 市场燃脂)', () => {
+    const indexItem = NAV_ITEMS.find((item) => item.key === 'index');
+    assert.equal(indexItem.label, '市场格局');
+    assert.ok(!NAV_ITEMS.some((item) => item.label === '市场燃脂'));
   });
 });

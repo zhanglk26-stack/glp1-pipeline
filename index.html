@@ -20,6 +20,8 @@
   <main class="glp-main">
     <!-- Hero -->
     <section class="glp-hero">
+      <div class="glp-hero-glow" aria-hidden="true"></div>
+      <div class="glp-embers" id="glpEmbers" aria-hidden="true"></div>
       <div class="glp-hero-meta">
         <span class="glp-status-dot" aria-hidden="true"></span>
         <span>中国市场竞争全景 · 数据截至 <strong id="heroLastUpdated">2026-12-27</strong></span>
@@ -31,6 +33,20 @@
       </p>
 
       <div id="glpKpis" class="glp-kpi-row" aria-label="市场关键指标"></div>
+
+      <!-- 四大浪潮 · 燃脂天花板跃迁 -->
+      <section class="glp-waves" aria-labelledby="wavesTitle">
+        <div class="glp-waves-head">
+          <div>
+            <div class="glp-kicker">四大浪潮 · 燃脂天花板跃迁</div>
+            <h2 id="wavesTitle" class="glp-h2">单靶点 → 双靶点 → 三靶点 · 复方 → 口服破局</h2>
+            <p class="glp-waves-hint">点击浪潮节点或浪潮卡，平滑定位并筛选下方对应赛道；再点一次恢复「全部重点」。口服段以虚线表示以便利性 / 依从性重构维度，非疗效天花板。</p>
+          </div>
+          <span id="glpWaveStatus" class="glp-wave-status" aria-live="polite">当前：全部重点</span>
+        </div>
+        <div class="glp-curve" id="glpCurve"></div>
+        <div class="glp-wave-grid" id="glpWaveGrid"></div>
+      </section>
 
       <div class="glp-viewbar">
         <div class="glp-view-tabs" role="tablist" aria-label="分析视图切换">
