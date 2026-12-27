@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "version": "3.1",
-    "last_updated": "2026-07-02",
+    "version": "3.2",
+    "last_updated": "2026-12-27",
     "total_products": 56,
-    "search_period": "2026年4月最新",
+    "search_period": "2026年12月最新",
     "dataSource": "Public clinical trial registries, FDA, NMPA, company announcements"
   },
   "products": [
@@ -25,9 +25,9 @@
       ],
       "approval_date": "2021年04月(糖尿病), 2024年06月(减重)",
       "patent_expiry_cn": "2026-03-20",
-      "latest_update": "2024年上市，国产仿制药与原研药同等效性；2026年3月诺和诺德专利到期前，国产仿制药市场窗口期间加速入市；万邦药业代谢领域核心产品",
+      "latest_update": "2025年12月22日FDA批准口服Wegovy 25mg片（每日一次）用于长期减重并于2026年1月在美国上市；中国核心化合物专利于2026年3月20日到期，但受中瑞自贸协定6年数据保护期影响，部分国产生物类似药首证审评节奏延后至2027年前后。",
       "commercial_name": "诺和泰/Ozempic(降糖), 诺和盈/Wegovy(减重)",
-      "market_status": "全球GLP-1市场领导者，2024年销售额292亿美元，Wegovy减重适应症增长强劲",
+      "market_status": "全球GLP-1领军产品，注射与高剂量口服双剂型商业化；中国原研专利2026年3月到期后价格竞争加剧",
       "frequency": "天",
       "news": [
         {
@@ -74,11 +74,17 @@
         "肥胖"
       ],
       "approval_date": "2022年05月(美国糖尿病), 2024年07月(中国减重)",
-      "latest_update": "2024年全球销售额164亿美元，增长超过60%；2024年7月中国减重适应症获批；2025年1月纳入国家医保目录，价格从2800元/月降至560元/月，降幅80%",
+      "latest_update": "2026年8月28日FDA基于SURPASS-CVOT头对头研究批准穆峰达(Mounjaro)新适应症：降低高心血管风险成人2型糖尿病患者主要心血管不良事件(MACE)风险；与礼来口服小分子Orforglipron构成双擎布局。",
       "commercial_name": "穆峰达/Mounjaro(降糖), Zepbound(减重)",
-      "market_status": "礼来核心产品，2024年销售额164亿美元，增长迅猛",
+      "market_status": "全球双靶点标杆产品，减重/降糖/心血管保护多适应症商业化，2026年仍维持强劲增长",
       "frequency": "周",
       "news": [
+        {
+          "title": "FDA approves Lilly's Mounjaro (tirzepatide) to reduce cardiovascular risk (SURPASS-CVOT)",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-mounjaro-tirzepatide-reduce-cardiovascular",
+          "date": "2026-08-28",
+          "source": "Eli Lilly"
+        },
         {
           "title": "礼来30亿美元押注口服GLP-1本土化，剑指百亿减重市场",
           "url": "https://news.qq.com/rain/a/20260311A07UIJ00",
@@ -117,11 +123,17 @@
         "肥胖"
       ],
       "approval_date": "2024年06月(6mg), 2025年01月(9mg)",
-      "latest_update": "2024年6月6mg规格中国获批，成为全球首个GLP-1/GCG双靶点激动剂；2025年1月9mg规格获批；III期研究显示48周减重15.4%；已纳入国家医保目录，月费用约760元（报销后）",
+      "latest_update": "2型糖尿病适应症已获NMPA批准并于2026年11月纳入国家医保目录（首个中国双靶点减重降糖原研创新药，限成人T2D报销，减重仍为自费）；9mg高剂量GLORY-2 III期达主要终点（60周平均减重18.55%，非糖尿病20.08%），上市申请已获CDE受理。",
       "commercial_name": "信尔美",
-      "market_status": "国产双靶点标杆，信达生物首个代谢领域重磅产品",
+      "market_status": "已上市；2026年11月T2D纳入国家医保目录，9mg重度肥胖NDA审评中",
       "frequency": "周",
       "news": [
+        {
+          "title": "信达生物玛仕度肽2型糖尿病适应症纳入国家医保目录",
+          "url": "https://www.news.cn/health/20261113/511b4ace47e24a509dfc8e33460ee8f2/c.html",
+          "date": "2026-11-13",
+          "source": "新华网"
+        },
         {
           "title": "玛仕度肽9mg剂量Phase III研究成果发表于《Med》，展现强效减重与代谢获益",
           "url": "",
@@ -284,17 +296,23 @@
       ],
       "type": "复方制剂",
       "administration": "注射",
-      "stage": "NDA",
+      "stage": "已上市",
       "indications": [
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "III期REDEFINE系列研究数据积极：REDEFINE-1显示减重约22.7%，优于司美格鲁肽单药；肌肉保留优势明显；NDA已提交FDA，预计2026年底获批",
-      "commercial_name": "待定",
-      "market_status": "诺和诺德下一代重磅产品",
-      "approval_date": "预计2026年Q4",
+      "latest_update": "2026年12月17日FDA批准CagriSema（商品名Glemway®，司美格鲁肽/卡格列肽 2.4mg/2.4mg 周制剂）用于成人长期体重管理；REDEFINE 1研究68周按方案平均减重22.7%。",
+      "commercial_name": "Glemway®",
+      "market_status": "全球首个获批GLP-1/Amylin双机制复方减重疗法，计划2027年1月初在美国上市",
+      "approval_date": "2026年12月17日(美国FDA减重)",
       "frequency": "周",
       "news": [
+        {
+          "title": "FDA approves Novo Nordisk's Glemway (CagriSema), first dual GLP-1 and amylin treatment for weight loss",
+          "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/FDA-approves-Novos-Glemway-CagriSema-the-first-dual-GLP-1-and-amylin-peptide-combination-treatment-for-weight-loss.html",
+          "date": "2026-12-17",
+          "source": "Novo Nordisk"
+        },
         {
           "title": "CagriSema REDEFINE-1 Phase 3 results: 22.7% weight loss",
           "url": "https://novonordisk.com",
@@ -321,12 +339,18 @@
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "III期TRIUMPH-1研究48周减重24.2%（12mg组），为目前减重幅度最高数据；TRIUMPH-MASH研究显示肝脏脂肪显著下降；FDA滚动提交预计2026年底启动",
+      "latest_update": "2026年12月TRIUMPH-5头对头III期公布：80周平均减重25.7%显著优于替尔泊肽(Zepbound)20.3%（非糖尿病28.9% vs 23.5%）；TRIUMPH-1/2/3/4全年陆续达标，计划2027年Q1递交FDA BLA。",
       "commercial_name": "待定",
-      "market_status": "三靶点疗效天花板，下一代重磅产品",
-      "approval_date": "预计2027年",
+      "market_status": "核心TRIUMPH III期项目2026年收官，预计2027年Q1提交FDA上市申请",
+      "approval_date": "预计2027年(计划2027年Q1递交FDA BLA)",
       "frequency": "周",
       "news": [
+        {
+          "title": "Lilly's retatrutide delivers superior weight loss vs. Zepbound in head-to-head Phase 3 TRIUMPH-5 trial",
+          "url": "https://www.prnewswire.com/news-releases/lillys-retatrutide-is-the-first-therapy-to-deliver-superior-weight-loss-vs-zepbound-tirzepatide-in-head-to-head-phase-3-trial-302958333.html",
+          "date": "2026-12",
+          "source": "PR Newswire / Eli Lilly"
+        },
         {
           "title": "Retatrutide TRIUMPH-1 Phase 3: 24.2% weight loss at 48 weeks",
           "url": "https://clinicaltrials.gov",
@@ -352,17 +376,35 @@
       ],
       "type": "小分子口服",
       "administration": "口服(日服)",
-      "stage": "III期临床",
+      "stage": "已上市",
       "indications": [
         "肥胖",
         "2型糖尿病"
       ],
-      "latest_update": "III期ACHIEVE项目多研究达标：ACHIEVE-1（T2DM）HbA1c降低1.3-1.6%；ACHIEVE-2（肥胖）36周减重7.9-9.2%；口服小分子非肽类，室温储存，制造成本优势显著；NDA提交预计2026年中",
-      "commercial_name": "待定",
-      "market_status": "全球首款即将上市的口服小分子GLP-1，可改变市场格局，无需冷链储存成本优势显著",
-      "approval_date": "预计2026年",
+      "latest_update": "2026年4月1日FDA批准Foundayo用于长期体重管理；11月12日获中国NMPA批准（穆优达，国内首款获批减重适应症的口服GLP-1）；12月11日FDA再批成人2型糖尿病适应症。",
+      "commercial_name": "Foundayo™(美国) / 穆优达®(中国)",
+      "market_status": "中美均已获批的首款非肽类口服小分子GLP-1RA，无饮食/饮水限制",
+      "approval_date": "2026年04月01日(美国减重), 2026年11月12日(中国减重), 2026年12月11日(美国T2D)",
       "frequency": "天",
       "news": [
+        {
+          "title": "FDA approves Lilly's Foundayo (orforglipron), oral small-molecule GLP-1 pill for weight management",
+          "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayotm-orforglipron-only-glp-1-pill",
+          "date": "2026-04-01",
+          "source": "Eli Lilly"
+        },
+        {
+          "title": "China NMPA approves Eli Lilly's orforglipron (Muyouda) for weight management",
+          "url": "https://treatedinchina.com/en/orforglipron-china-nmpa-approval-weight-management/",
+          "date": "2026-11-12",
+          "source": "Treated in China"
+        },
+        {
+          "title": "FDA approves new oral GLP-1 treatment (Foundayo/orforglipron) for type 2 diabetes",
+          "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+          "date": "2026-12-11",
+          "source": "U.S. FDA"
+        },
         {
           "title": "Orforglipron ACHIEVE Phase 3 top-line results",
           "url": "https://clinicaltrials.gov",
@@ -389,17 +431,23 @@
       ],
       "type": "多肽",
       "administration": "注射",
-      "stage": "III期临床",
+      "stage": "NDA审评中",
       "indications": [
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "2025年1月进入III期临床；GLP-1/GIP双靶点，24周减重数据优异；同时开发口服和注射两种剂型；预计2026-2027年申报上市，恒瑞最重视的代谢领域产品",
+      "latest_update": "通用名瑞普泊肽。减重GEMINI-1研究（48周减重最高19.2%）2026年11月发表于《JAMA》，减重NDA已获NMPA受理；2026年7月、8月T2D 302与303研究先后达主要终点（303研究36周HbA1c降2.78%优于司美格鲁肽1mg），拟近期申报NDA。",
       "commercial_name": "待定",
-      "market_status": "国产双靶点领先",
-      "approval_date": "预计2026年-2027年",
+      "market_status": "减重适应症NDA审评中；糖尿病多项III期达标拟申报NDA",
+      "approval_date": "减重NDA审评中，预计2027年获批",
       "frequency": "周",
       "news": [
+        {
+          "title": "恒瑞医药HRS9531注射液治疗2型糖尿病III期临床研究(303)取得积极顶线结果",
+          "url": "https://www.hengrui.com/media/detail-1005.html",
+          "date": "2026-08",
+          "source": "恒瑞医药官网"
+        },
         {
           "title": "V观财报｜恒瑞医药：子公司HRS9531注射液获临床试验批准",
           "url": "https://news.qq.com/rain/a/20260309A07IHA00",
@@ -436,7 +484,7 @@
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "2025年5月授权美国Hercules公司，首付款及里程碑款总额超10亿美元",
+      "latest_update": "口服小分子GLP-1RA。2026年中国成人减重III期(HARBOR-1)与2型糖尿病III期(OUTSTAND-1/2)全面推进，糖尿病肾病(SOLID-DKD)研究同步开展。",
       "commercial_name": "待定",
       "market_status": "国产口服小分子GLP-1",
       "approval_date": "预计2026年-2027年",
@@ -474,17 +522,23 @@
       ],
       "type": "多肽",
       "administration": "注射/口服",
-      "stage": "II期临床",
+      "stage": "NDA审评中",
       "indications": [
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "II期临床进行中；GLP-1/GIP双靶点；印度CDMO博瑞药业重磅产品；希望借此进入重磅药市场；预计2026年后申请上市；进度略慢于国内领先企业",
+      "latest_update": "2026年6月BGM0504注射液减重上市申请获NMPA受理；52周减重最高19.2%的III期数据于2026年10月EASD年会以LBA口头报告公布；口服片剂T2D适应症于2026年10月获批临床。",
       "commercial_name": "待定",
-      "market_status": "注射+口服双剂型布局",
-      "approval_date": "预计2026年-2027年",
+      "market_status": "注射液减重NDA审评中，已授权华润三九中国大陆商业化",
+      "approval_date": "2026年6月减重NDA获受理，预计2027年获批",
       "frequency": "天",
       "news": [
+        {
+          "title": "博瑞医药BGM0504减重III期成果亮相EASD 2026，注射液上市申请审评中",
+          "url": "http://jjckb.xinhuanet.com/20261013/74150e3ffeb14dcbbbbfd3b87f85feca/c.html",
+          "date": "2026-10-13",
+          "source": "经济参考报/新华网"
+        },
         {
           "title": "国产减重药崛起\"下半场\"博瑞医药多维管线构筑全场景护城河",
           "url": "https://finance.ifeng.com/c/8rFQr5y6cfi",
@@ -563,7 +617,7 @@
         "2型糖尿病"
       ],
       "approval_date": "2025年8月5日上市申请获受理",
-      "latest_update": "III期临床疗效与诺和诺德司美格鲁肽高度一致，胃肠道反应发生率略低；减重适应症III期进行中",
+      "latest_update": "III期临床疗效与诺和诺德司美格鲁肽高度一致，胃肠道反应发生率略低；减重适应症III期进行中；按化药2.2类改良型新药路径申报，覆盖糖尿病及体重管理双适应症；2026年仍处于上市审评推进阶段。",
       "commercial_name": "待定",
       "market_status": "首仿竞争激烈",
       "frequency": "周",
@@ -607,9 +661,9 @@
         "MASH",
         "OSA"
       ],
-      "latest_update": "2026年1月与齐鲁制药达成10亿元级战略合作；肥胖/糖尿病/MASH三大适应症III期均完成入组；每两周给药一次差异化优势",
+      "latest_update": "Q2W超长效GLP-1/GIP双靶点。2026年1月与齐鲁制药达成国内商业化合作（最高10亿元）；6月ADA与9月EASD分别口头报告减重/T2D II期数据；10月减重III期(REBUILDING-2)顶线达标（52周9mg减重22.24%）；12月将大中华区外全球权益授权予艾伯维（1.5亿美元首付款+最高20.5亿美元里程碑）。",
       "commercial_name": "待定",
-      "market_status": "两周给药差异化设计",
+      "market_status": "III期减重顶线达标；2026年完成齐鲁国内授权及艾伯维海外License-out",
       "approval_date": "预计2026年-2027年",
       "frequency": "周",
       "news": [
@@ -669,15 +723,15 @@
       ],
       "type": "多肽",
       "administration": "注射",
-      "stage": "I期临床",
+      "stage": "III期临床",
       "indications": [
         "肥胖",
         "2型糖尿病"
       ],
-      "latest_update": "中美双报，美国IND已于2024年4月获批，计划2025年初启动II期",
+      "latest_update": "GLP-1R/GIPR双靶点长效多肽。2026年中国减重III期临床稳步推进并达成40周主要终点期中分析，2型糖尿病II期已完成全部受试者入组。",
       "commercial_name": "待定",
-      "market_status": "早期临床",
-      "approval_date": "预计2029年以后",
+      "market_status": "减重中国III期推进中，T2D II期已完成入组",
+      "approval_date": "预计2028年以后",
       "frequency": "周",
       "news": [
         {
@@ -711,15 +765,15 @@
       ],
       "type": "小分子",
       "administration": "口服",
-      "stage": "II期临床",
+      "stage": "III期临床",
       "indications": [
         "肥胖",
         "2型糖尿病"
       ],
-      "latest_update": "首个中美双报的国产口服小分子GLP-1，中国和美国IND均已获批",
+      "latest_update": "口服小分子GLP-1RA。2026年9月中国减重III期临床取得积极顶线结果（体成分优化且胃肠道安全性良好）；T2D III期(302/303)全面推进，美国减重IND已获批。",
       "commercial_name": "待定",
-      "market_status": "口服小分子差异化",
-      "approval_date": "预计2028年以后",
+      "market_status": "减重中国III期获积极顶线结果，拟准备申报",
+      "approval_date": "预计2027年-2028年",
       "frequency": "天",
       "news": [
         {
@@ -1244,7 +1298,7 @@
         "2型糖尿病"
       ],
       "approval_date": "2024年4月上市申请获受理",
-      "latest_update": "国内首个提交司美格鲁肽仿制药上市申请的企业",
+      "latest_update": "国内首个提交司美格鲁肽仿制药上市申请的企业；2026年3月原研核心专利已到期，但部分国产3.3类生物类似药受中瑞自贸协定6年数据保护期（至2027年4月）影响审评节奏延后，仍处于NDA审评阶段。",
       "commercial_name": "待定",
       "market_status": "首仿竞争",
       "frequency": "周",
@@ -1285,7 +1339,7 @@
         "2型糖尿病"
       ],
       "approval_date": "2024年6月上市申请获受理",
-      "latest_update": "司美格鲁肽仿制药竞争者",
+      "latest_update": "司美格鲁肽仿制药竞争者；2026年3月原研核心专利已到期，但部分国产3.3类生物类似药受中瑞自贸协定6年数据保护期（至2027年4月）影响审评节奏延后，仍处于NDA审评阶段。",
       "commercial_name": "待定",
       "market_status": "首仿竞争",
       "frequency": "周",
@@ -1326,7 +1380,7 @@
         "2型糖尿病",
         "肥胖"
       ],
-      "latest_update": "糖尿病适应症III期完成等效性结果达主要终点；减重适应症III期进行中",
+      "latest_update": "糖尿病适应症III期完成等效性结果达主要终点；减重适应症III期进行中；2026年3月原研核心专利已到期，但部分国产3.3类生物类似药受中瑞自贸协定6年数据保护期（至2027年4月）影响审评节奏延后，仍处于NDA审评阶段。",
       "commercial_name": "待定",
       "market_status": "III期完成",
       "approval_date": "预计2025年-2026年",
@@ -1367,7 +1421,7 @@
       "indications": [
         "2型糖尿病"
       ],
-      "latest_update": "2024年上市申请获受理",
+      "latest_update": "2024年上市申请获受理；2026年3月原研核心专利已到期，但部分国产3.3类生物类似药受中瑞自贸协定6年数据保护期（至2027年4月）影响审评节奏延后，仍处于NDA审评阶段。",
       "commercial_name": "待定",
       "market_status": "首仿竞争",
       "approval_date": "预计2025年-2026年",
@@ -1408,7 +1462,7 @@
       "indications": [
         "2型糖尿病"
       ],
-      "latest_update": "III期临床完成，上市申请获受理",
+      "latest_update": "III期临床完成，上市申请获受理；2026年3月原研核心专利已到期，但部分国产3.3类生物类似药受中瑞自贸协定6年数据保护期（至2027年4月）影响审评节奏延后，仍处于NDA审评阶段。",
       "commercial_name": "待定",
       "market_status": "首仿竞争",
       "approval_date": "预计2025年-2026年",
@@ -1633,12 +1687,18 @@
         "肥胖",
         "MASH"
       ],
-      "latest_update": "SYNCHRONIZE系列III期研究进行中；MASH适应症II期数据显示72%患者MASH缓解且纤维化不恶化；减重III期数据预计2026年下半年读出",
+      "latest_update": "2026年ADA年会发布SYNCHRONIZE III期完整结果并同步发表于《NEJM》和《Nature Medicine》：SYNCHRONIZE-1（76周）减重最高16.6%，SYNCHRONIZE-2（T2D）减重13.1%，MASLD研究48周最高84.2%患者肝脏脂肪下降≥30%；胃肠道不良反应导致约19%停药率。",
       "commercial_name": "待定",
       "market_status": "III期进行中",
       "approval_date": "预计2027年",
       "frequency": "周",
       "news": [
+        {
+          "title": "Boehringer Ingelheim presents Survodutide Phase 3 SYNCHRONIZE program data at ADA 2026",
+          "url": "https://www.boehringer-ingelheim.com/human-health/crm-health/metabolic-health/survodutide-phase-3-fat-loss-obesity-dual-agonist-data",
+          "date": "2026-06",
+          "source": "Boehringer Ingelheim"
+        },
         {
           "title": "Survodutide Phase 2 MASH: 72% resolution without worsening fibrosis",
           "url": "https://boehringer-ingelheim.com",
@@ -1690,17 +1750,23 @@
       ],
       "type": "多肽",
       "administration": "注射",
-      "stage": "II期临床",
+      "stage": "III期临床",
       "indications": [
         "肥胖",
         "MASH"
       ],
-      "latest_update": "II期数据显示48周减重15.6%（2.4mg组），同时显著降低肝脏脂肪；MASH和减重双适应症开发中；III期计划推进中",
+      "latest_update": "基于IMPACT IIb期积极结果及FDA突破性疗法认定，Altimmune于2026年8月正式启动全球PERFORMA III期注册临床（针对MASH伴F2-F3肝纤维化），同时推进酒精使用障碍(AUD)适应症。",
       "commercial_name": "待定",
-      "market_status": "II期进行中",
-      "approval_date": "-",
+      "market_status": "MASH获FDA突破性疗法认定，全球PERFORMA III期已启动入组",
+      "approval_date": "预计2029年读出MASH III期主要终点",
       "frequency": "周",
       "news": [
+        {
+          "title": "Altimmune initiates PERFORMA Phase 3 trial of pemvidutide in MASH",
+          "url": "https://ir.altimmune.com/news-releases/news-release-details/altimmune-initiates-performa-phase-3-trial-pemvidutide-patients",
+          "date": "2026-08",
+          "source": "Altimmune"
+        },
         {
           "title": "Pemvidutide Phase 2: 15.6% weight loss with liver fat reduction",
           "url": "https://altimmune.com",
@@ -1721,16 +1787,22 @@
       ],
       "type": "抗体多肽偶联物",
       "administration": "注射",
-      "stage": "II期临床",
+      "stage": "III期临床",
       "indications": [
         "肥胖"
       ],
-      "latest_update": "正式命名MariTide（maridebart cafraglutide）；II期数据显示每月一次给药48周减重约20%；差异化优势为超长效给药频率（每月vs每周）；III期MARITIME系列研究已启动",
+      "latest_update": "商品名MariTide。安进于2026年全面推进MARITIME III期项目（含MARITIME-1 NCT06858839、MARITIME-SWITCH及MARITIME-CV），采用渐进式滴定以优化胃肠道耐受性，维持月给药/更低频次核心差异化。",
       "commercial_name": "待定",
-      "market_status": "早期临床",
-      "approval_date": "预计2028年",
+      "market_status": "MARITIME大型III期临床项目全球入组推进中",
+      "approval_date": "预计2027年起陆续读出III期数据",
       "frequency": "月",
       "news": [
+        {
+          "title": "MARITIME-1 Phase 3 study of MariTide (AMG 133) on ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06858839",
+          "date": "2026",
+          "source": "ClinicalTrials.gov"
+        },
         {
           "title": "MariTide Phase 2: ~20% weight loss with monthly dosing",
           "url": "https://amgen.com",
@@ -1835,12 +1907,18 @@
       "indications": [
         "2型糖尿病"
       ],
-      "latest_update": "2024年国产仿制药上市；联邦制药代谢领域布局的重要产品；价格竞争力强，市场接受度高；专利到期后多家国产仿制药入市，市场竞争激烈",
-      "commercial_name": "待定",
-      "market_status": "NDA审评",
-      "approval_date": "预计2025年-2026年",
+      "latest_update": "2025年3月获NMPA批准上市（联邦优利泰®，国药准字S20250014），用于成人2型糖尿病血糖控制及降低伴有心血管疾病的T2D患者主要心血管不良事件风险；2026年9月德谷胰岛素利拉鲁肽复方上市申请亦获受理。",
+      "commercial_name": "联邦优利泰®",
+      "market_status": "国产GLP-1仿制药，已获NMPA批准上市（S20250014）",
+      "approval_date": "2025年03月(糖尿病)",
       "frequency": "天",
       "news": [
+        {
+          "title": "联邦制药利拉鲁肽注射液（联邦优利泰）获NMPA批准上市",
+          "url": "https://www.pharmcube.com/newsLibrary/detail?id=65a34519222173a3c53dbe751897ad94",
+          "date": "2025-03",
+          "source": "医药魔方"
+        },
         {
           "title": "辉瑞4.95亿美元押中，全球首个偏向型GLP-1减重药物获批上市",
           "url": "https://finance.sina.com.cn/roll/2026-03-06/doc-inhqanki2356521.shtml",
@@ -1913,16 +1991,22 @@
       ],
       "type": "多肽",
       "administration": "注射",
-      "stage": "III期临床",
+      "stage": "已上市",
       "indications": [
         "2型糖尿病"
       ],
-      "latest_update": "II期临床进行中；长效GLP-1受体激动剂；兆科药业代谢领域主要产品；印度CDMO企业技术平台；预计2026年后申报上市；进度稳步推进",
-      "commercial_name": "待定",
-      "market_status": "III期进行中",
-      "approval_date": "预计2026年-2027年",
+      "latest_update": "通用名维培那肽注射液（每周一次）。2025年11月14日获NMPA批准上市用于成人2型糖尿病；2026年3月与上海腾瑞制药达成中国大陆商业化战略合作。",
+      "commercial_name": "派达康®",
+      "market_status": "国家1类长效GLP-1创新药已获批上市，2026年携手腾瑞制药推进中国大陆商业化",
+      "approval_date": "2025年11月14日(2型糖尿病)",
       "frequency": "周",
       "news": [
+        {
+          "title": "派格生物维培那肽注射液（PB-119 / 派达康）获NMPA批准上市公告",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1114/2025111400385_c.pdf",
+          "date": "2025-11-14",
+          "source": "港交所公告"
+        },
         {
           "title": "Metsera百亿并购之后：派格生物的估值天花板在哪里？",
           "url": "https://news.qq.com/rain/a/20260312A04O2U00",
@@ -2087,11 +2171,23 @@
         "超重/肥胖（长期体重管理）"
       ],
       "approval_date": "2026年01月30日(2型糖尿病), 2026年03月06日(体重管理)",
-      "latest_update": "2026年3月6日以先维盈®获批中国成人长期体重管理；1月先颐达®已获批用于成人2型糖尿病；SLIMMER III期48周平均减重15.4%，92.8%受试者减重≥5%；2026年2月辉瑞中国获得大陆独家商业化权",
+      "latest_update": "全球首个获批cAMP偏向型GLP-1RA。2026年1月30日获批成人T2D（先颐达®），3月6日获批长期体重管理（先维盈®）；2月与辉瑞达成中国大陆独家商业化合作（最高4.95亿美元），5月底正式上市，11月纳入新版国家医保目录（2027年1月1日实施）。",
       "commercial_name": "先颐达®（糖尿病）/先维盈®（体重管理）",
-      "market_status": "全球首个获批的cAMP偏向型GLP-1R激动剂，已进入糖尿病与体重管理双适应症商业化阶段",
+      "market_status": "已上市并商业化；2026年11月纳入国家医保目录（2027年1月1日起执行）",
       "frequency": "周",
       "news": [
+        {
+          "title": "辉瑞中国携手先为达生物加速偏向型GLP-1商业化进程",
+          "url": "https://www.pfizer.com.cn/zh-hans/news/press-release/%E8%BE%89%E7%91%9E%E4%B8%AD%E5%9B%BD%E6%90%BA%E6%89%8B%E5%85%88%E4%B8%BA%E8%BE%BE%E7%94%9F%E7%89%A9%E5%8A%A0%E9%80%9F%E5%81%8F%E5%90%91%E5%9E%8Bglp-1%E5%95%86%E4%B8%9A%E5%8C%96%E8%BF%9B%E7%A8%8B",
+          "date": "2026-02-24",
+          "source": "辉瑞中国"
+        },
+        {
+          "title": "辉瑞埃诺格鲁肽纳入新版中国国家医保目录",
+          "url": "https://www.zaobao.com.sg/news/china/story20261114-9997901",
+          "date": "2026-11-14",
+          "source": "联合早报"
+        },
         {
           "title": "辉瑞中国与先为达生物合作推进埃诺格鲁肽在中国商业化",
           "url": "https://www.pfizer.com.cn/zh-hans/news/press-release/%E8%BE%89%E7%91%9E%E4%B8%AD%E5%9B%BD%E6%90%BA%E6%89%8B%E5%85%88%E4%B8%BA%E8%BE%BE%E7%94%9F%E7%89%A9%E5%8A%A0%E9%80%9F%E5%81%8F%E5%90%91%E5%9E%8Bglp-1%E5%95%86%E4%B8%9A%E5%8C%96%E8%BF%9B%E7%A8%8B",
@@ -2163,12 +2259,18 @@
         "2型糖尿病",
         "MASH"
       ],
-      "latest_update": "GLP-1/GIP/GCG三靶点激动剂，III期临床进行中；I期数据显示优异减重潜力；联邦制药重点布局项目",
+      "latest_update": "2026年2月公布中国II期积极顶线结果：24周最高平均体重降幅达19.7%，在降糖、减重及代谢指标上显著优于对照；中国肥胖/T2D/OSA III期全面推进，诺和诺德同步推进大中华区外全球临床。",
       "commercial_name": "待定",
       "market_status": "诺和诺德新一代三靶点平台核心",
       "approval_date": "预计2027年",
       "frequency": "周",
       "news": [
+        {
+          "title": "UBT251中国II期临床试验取得积极结果：24周最高平均减重19.7%",
+          "url": "https://www.ncsti.gov.cn/kjdt/scyq/wlkxc/wldt/202602/t20260226_239045.html",
+          "date": "2026-02-26",
+          "source": "国际科技创新中心"
+        },
         {
           "title": "诺和诺德公布三靶点激动剂UBT251最新临床进展，对标行业基准",
           "url": "",
@@ -2188,23 +2290,30 @@
         "Amylin"
       ],
       "type": "多肽",
-      "stage": "II期临床",
+      "stage": "III期临床",
       "administration": "口服",
       "frequency": "每日一次",
       "indications": [
         "肥胖",
         "2型糖尿病"
       ],
-      "approval_date": "-",
-      "latest_update": "GLP-1/Amylin双靶点口服共激动剂；I期数据显示12周减重约13%，效果超预期；II期AMY-1研究已启动；口服剂型突破性进展",
+      "approval_date": "预计2028年以后",
+      "latest_update": "单分子GLP-1/Amylin双受体激动剂。基于早期皮下及口服积极减重数据，诺和诺德已于2026年推动皮下注射与口服双剂型进入III期临床项目。",
       "news": [
+        {
+          "title": "Novo Nordisk advances oral and injectable amycretin into Phase 3 trials",
+          "url": "https://endpoints.news/novo-nordisk-plans-phase-3-trials-of-oral-injectable-amycretin/",
+          "date": "2026",
+          "source": "Endpoints News"
+        },
         {
           "title": "Amycretin Phase 1: 13% weight loss in 12 weeks",
           "url": "https://novonordisk.com",
           "date": "2025-03-01",
           "source": "Novo Nordisk"
         }
-      ]
+      ],
+      "market_status": "皮下注射与口服双剂型均已进入III期临床"
     }
   ],
   "market_summary": {
