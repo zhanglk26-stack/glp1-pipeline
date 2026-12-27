@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        pipeline: resolve(__dirname, 'pipeline.html'),
         predictor: resolve(__dirname, 'predictor.html'),
         visualization: resolve(__dirname, 'visualization.html'),
         competitor: resolve(__dirname, 'competitor-analysis.html'),

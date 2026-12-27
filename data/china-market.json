@@ -1,0 +1,1072 @@
+{
+  "metadata": {
+    "title": "中国 GLP-1 市场竞争 · 燃脂火焰图谱",
+    "last_updated": "2026-12-27",
+    "scope": "中国大陆市场竞争全景（含海外已上市、中国注册推进中的重点次世代品种）",
+    "methodology": "严格区分「公开披露」「行业测算」「新上市爬坡」「在研预期」四类口径。跨国药企部分披露口径为大中华区或中国区整体收入（非终端零售口径），与药智全终端销售额存在统计差异，未披露单品金额的产品绝不虚构精确财报数字。",
+    "market_totals": {
+      "china_2025_rmb_bn": 137,
+      "china_2026h1_rmb_bn": 111,
+      "china_2026h1_ratio_pct": 81,
+      "source_label": "药智全终端数据（财联社援引）",
+      "source_url": "https://www.cls.cn/"
+    }
+  },
+  "kpis": [
+    {
+      "id": "market_size",
+      "label": "2026H1 中国规模",
+      "value": "¥111亿",
+      "sub": "2025全年 ¥137亿 · 半年逼近前年81%",
+      "badge": "公开",
+      "heat": 96
+    },
+    {
+      "id": "approved_china",
+      "label": "中国已上市核心品种",
+      "value": "13 席",
+      "sub": "含单靶9 · 双靶2 · 口服2（另附美已批 CagriSema）",
+      "badge": "公开",
+      "heat": 82
+    },
+    {
+      "id": "weight_ceiling",
+      "label": "减重疗效天花板跃迁",
+      "value": "15% → 28.9%",
+      "sub": "从司美格鲁肽到 Retatrutide 头对头数据",
+      "badge": "临床",
+      "heat": 100
+    },
+    {
+      "id": "tracked_players",
+      "label": "核心战场追踪阵列",
+      "value": "30 席",
+      "sub": "四大演进赛道 · 关联全站 56 款完整管线",
+      "badge": "全景",
+      "heat": 74
+    }
+  ],
+  "evolution_waves": [
+    {
+      "id": "single_inject",
+      "wave": "浪潮 I",
+      "title": "单靶点注射",
+      "subtitle": "GLP-1R 基盘",
+      "launch_window": "2009 – 2026",
+      "ceiling_pct": 15.4,
+      "ceiling_label": "减重 ~15%",
+      "share_signal": "存量主力 · 专利到期分化",
+      "share_bar": 86,
+      "color": "#dc2626",
+      "summary": "诺和泰与度易达奠定百亿盘子；2026.03 司美专利到期，但数据保护期将首批生物类似药延至 2027.04 后。"
+    },
+    {
+      "id": "dual_inject",
+      "wave": "浪潮 II",
+      "title": "双靶点注射",
+      "subtitle": "GIP / GCG 协同",
+      "launch_window": "2024 – 2027",
+      "ceiling_pct": 22.5,
+      "ceiling_label": "减重 18.6–22.5%",
+      "share_signal": "高速放量 · 份额猛烈跃迁",
+      "share_bar": 95,
+      "color": "#f97316",
+      "summary": "替尔泊肽 2026 入医保后带动礼来中国前三季 +75%；玛仕度肽 2026.11 入医保，恒瑞/博瑞/众生紧追。"
+    },
+    {
+      "id": "next_gen",
+      "wave": "浪潮 III",
+      "title": "三靶点与复方",
+      "subtitle": "GCG / Amylin 破限",
+      "launch_window": "2026 – 2028+",
+      "ceiling_pct": 28.9,
+      "ceiling_label": "减重 22.7–28.9%",
+      "share_signal": "蓄势冲刺 · 重塑疗效巅峰",
+      "share_bar": 100,
+      "color": "#facc15",
+      "summary": "CagriSema 美国 2026.12 获批，Retatrutide 头对头 28.9% 破极限，UBT251 等国产三靶点迈入 III 期。"
+    },
+    {
+      "id": "oral",
+      "wave": "浪潮 IV",
+      "title": "口服 GLP-1",
+      "subtitle": "小分子 · 口服多肽",
+      "launch_window": "2024 – 2028+",
+      "ceiling_pct": 16.6,
+      "ceiling_label": "减重 11–16.6%",
+      "share_signal": "破局元年 · 依从性重构",
+      "share_bar": 78,
+      "color": "#fbbf24",
+      "summary": "礼来穆优达 2026.11 开启中国口服减重元年；Wegovy 口服片与华东 HDM1002、恒瑞 HRS-7535 接力冲刺。"
+    }
+  ],
+  "columns": [
+    {
+      "id": "single_inject",
+      "title": "单靶点注射",
+      "subtitle": "GLP-1R 受体激动剂",
+      "accent": "#ef4444",
+      "accentSoft": "rgba(239, 68, 68, 0.16)",
+      "glow": "rgba(220, 38, 38, 0.35)",
+      "shortLabel": "单靶点",
+      "trendTag": "基盘放量 · 仿制博弈",
+      "insight_title": "单靶点演进胜负手",
+      "insight_text": "2026.03 司美专利到期叠加中瑞数据保护期，使原研享有至 2027.04 前后的缓冲窗口。此后仿制药放量将把单靶点拉入普惠与基层放量期。"
+    },
+    {
+      "id": "dual_inject",
+      "title": "双靶点注射",
+      "subtitle": "GIP/GLP-1 与 GCG/GLP-1",
+      "accent": "#f97316",
+      "accentSoft": "rgba(249, 115, 22, 0.16)",
+      "glow": "rgba(249, 115, 22, 0.38)",
+      "shortLabel": "双靶点",
+      "trendTag": "主升浪 · 医保换量",
+      "insight_title": "双靶点演进胜负手",
+      "insight_text": "替尔泊肽入医保后以价换量引爆主升浪，礼来中国前三季 +75%。玛仕度肽抢下 2026.11 医保席位并主打护肝差异化，恒瑞/博瑞/众生 2027 接力决战。",
+      "insight_link": "/competitor-analysis",
+      "insight_cta": "查看玛仕度肽深度竞品对标 →"
+    },
+    {
+      "id": "next_gen",
+      "title": "三靶点 · 复方",
+      "subtitle": "三受体 / Amylin / 偶联",
+      "accent": "#facc15",
+      "accentSoft": "rgba(250, 204, 21, 0.16)",
+      "glow": "rgba(245, 158, 11, 0.42)",
+      "shortLabel": "三靶点·复方",
+      "trendTag": "天花板跃迁 · 蓄势",
+      "insight_title": "次世代破限看点",
+      "insight_text": "减重天花板正从 20–22% 冲向 25–29%。CagriSema 美国率先破冰，Retatrutide 头对头赢下替尔泊肽，国产 UBT251 紧追进入 III 期，决定 2027–2030 高端自费心智。",
+      "insight_link": "/visualization",
+      "insight_cta": "查看气泡全景靶点矩阵 →"
+    },
+    {
+      "id": "oral",
+      "title": "口服 GLP-1",
+      "subtitle": "小分子与口服多肽",
+      "accent": "#fb923c",
+      "accentSoft": "rgba(251, 146, 60, 0.18)",
+      "glow": "rgba(251, 191, 36, 0.36)",
+      "shortLabel": "口服",
+      "trendTag": "减重元年 · 便利破局",
+      "insight_title": "口服赛道破局逻辑",
+      "insight_text": "穆优达 2026.11 获批标志中国口服减重元年开启，冷链与产能壁垒骤降。2027 年华东 HDM1002、恒瑞 HRS-7535 与口服 Wegovy 混战，将把渗透率推向更广泛超重人群。",
+      "insight_link": "/pipeline",
+      "insight_cta": "前往 56 款完整管线库筛选口服 →"
+    }
+  ],
+  "products": [
+    {
+      "id": "semaglutide-inj",
+      "pipeline_id": 1,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 1,
+      "name": "司美格鲁肽注射液",
+      "brand": "诺和泰® / 诺和盈®",
+      "company": "诺和诺德",
+      "targets": "GLP-1R",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["周制剂", "医保(T2D)"],
+      "launch_label": "2021.04 降糖 · 2024.06 减重",
+      "metric_primary": "约 52–60%",
+      "metric_unit": "市占测算",
+      "metric_secondary": "2025 大中华区全系 68.15亿 DKK（≈¥72亿）",
+      "data_badge": "disclosure",
+      "data_badge_label": "公开+测算",
+      "heat_score": 98,
+      "efficacy_highlight": "减重 14.9%（STEP 68周）",
+      "share_note": "2025 年报披露 Region China（中国大陆+港澳台）司美格鲁肽全系出厂净收入 68.15 亿丹麦克朗，其中减重板块 9.79 亿丹麦克朗（诺和盈主导）。2026 前三季度大中华区公司总收入 147.78 亿丹麦克朗（CER -2%），受替尔泊肽入医保与价格调整影响增速趋缓。国内终端市占率为基于公开历史份额与竞争格局的区间测算。",
+      "timeline": [
+        "2021.04 中国获批 2 型糖尿病（诺和泰®）",
+        "2024.06 中国获批长期体重管理（诺和盈®）",
+        "2026.03 中国核心化合物专利到期（数据保护延至 2027.04）"
+      ],
+      "sources": [
+        { "label": "诺和诺德 2025 年报与投资者关系", "url": "https://www.novonordisk.com/investors/annual-report.html" },
+        { "label": "司美格鲁肽中国专利到期报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260226A070ZW00" }
+      ]
+    },
+    {
+      "id": "dulaglutide",
+      "pipeline_id": 4,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 2,
+      "name": "度拉糖肽",
+      "brand": "度易达®",
+      "company": "礼来",
+      "targets": "GLP-1R",
+      "indications": ["diabetes"],
+      "tags": ["周制剂", "医保目录"],
+      "launch_label": "2019.02 降糖上市",
+      "metric_primary": "约 8–11%",
+      "metric_unit": "公立份额测算",
+      "metric_secondary": "历史峰值 ~14–15%，正受双靶点迭代分流",
+      "data_badge": "estimate",
+      "data_badge_label": "测算",
+      "heat_score": 56,
+      "efficacy_highlight": "老牌周制剂降糖基盘",
+      "share_note": "此前在中国公立医院 GLP-1 市场份额约 14%–15%；伴随替尔泊肽（穆峰达）纳入医保大幅降价以及国内长效新品涌入，度拉糖肽处于代际过渡期，份额呈缓慢回落趋势。齐鲁、联邦生物类似药均已进入 NDA 审评。",
+      "timeline": [
+        "2019.02 中国获批成人 2 型糖尿病",
+        "2020 纳入国家医保目录持续放量",
+        "2025–2026 面临礼来内部双靶点产品代际分流"
+      ],
+      "sources": [
+        { "label": "礼来季度财报入口", "url": "https://investor.lilly.com/financial-information/quarterly-results" },
+        { "label": "GLP-1 仿制药与格局动态（腾讯网）", "url": "https://news.qq.com/rain/a/20260202A05FAC00" }
+      ]
+    },
+    {
+      "id": "liraglutide",
+      "pipeline_id": 5,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 3,
+      "name": "利拉鲁肽（原研+仿制）",
+      "brand": "诺和力® / 利鲁平® / 联邦优利泰®",
+      "company": "诺和诺德 · 华东 · 联邦 · 东宝 · 天晴",
+      "targets": "GLP-1R",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["日制剂", "国产首仿"],
+      "launch_label": "2011.03 原研 · 2023–25 国产批",
+      "metric_primary": "约 7–10%",
+      "metric_unit": "份额测算",
+      "metric_secondary": "含华东利鲁平（双适应症）及多家仿制药",
+      "data_badge": "estimate",
+      "data_badge_label": "测算",
+      "heat_score": 50,
+      "efficacy_highlight": "华东利鲁平首个国产双适应症",
+      "share_note": "早期原研诺和力曾占中国 GLP-1 市场约 22%，随着周制剂普及份额回落。华东医药（利鲁平® 2023.03/07）、通化东宝（2023.12）、正大天晴（2024.08）、联邦制药（联邦优利泰® 2025.03）陆续上市，转为基层与性价比竞争。",
+      "timeline": [
+        "2011.03 诺和力® 中国获批上市",
+        "2023.03 / 07 华东医药利鲁平® 获批降糖/减重",
+        "2025.03 联邦优利泰® 获批上市"
+      ],
+      "sources": [
+        { "label": "联邦优利泰获批报道（医药魔方）", "url": "https://www.pharmcube.com/newsLibrary/detail?id=65a34519222173a3c53dbe751897ad94" },
+        { "label": "利拉鲁肽市场动态（腾讯网）", "url": "https://news.qq.com/rain/a/20260306A080GA00" }
+      ]
+    },
+    {
+      "id": "loxenatide",
+      "pipeline_id": 20,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 4,
+      "name": "聚乙二醇洛塞那肽",
+      "brand": "孚来美®",
+      "company": "翰森制药",
+      "targets": "GLP-1R",
+      "indications": ["diabetes"],
+      "tags": ["国产首款周制", "医保目录"],
+      "launch_label": "2019.05 降糖上市",
+      "metric_primary": "约 4–6%",
+      "metric_unit": "公立份额测算",
+      "metric_secondary": "2024H1 公开约 ¥2.5亿（单品未分年拆）",
+      "data_badge": "estimate",
+      "data_badge_label": "测算",
+      "heat_score": 40,
+      "efficacy_highlight": "国产原研长效降糖代表",
+      "share_note": "中国首个自主研发获批的 GLP-1RA 周制剂。翰森制药财报以创新药板块合并披露，历史公开资料显示其公立医院份额约 6%，在周制剂价格战下仍维持稳健院内处方基础。",
+      "timeline": [
+        "2019.05 获批成人 2 型糖尿病",
+        "纳入国家医保目录持续院内覆盖",
+        "2025–2026 维持国产单靶点周制剂基本盘"
+      ],
+      "sources": [
+        { "label": "国产 GLP-1 市场追踪（搜狐）", "url": "https://www.sohu.com/a/993954026_121123832" }
+      ]
+    },
+    {
+      "id": "esupaglutide",
+      "pipeline_id": 6,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 5,
+      "name": "依苏帕格鲁肽α",
+      "brand": "怡诺轻®",
+      "company": "银诺医药",
+      "targets": "GLP-1R",
+      "indications": ["diabetes"],
+      "tags": ["超长效", "2026 医保"],
+      "launch_label": "2025.01 获批 · 02 商业化",
+      "metric_primary": "¥5,645万",
+      "metric_unit": "2025H1 实绩",
+      "metric_secondary": "毛利率 89.4% · 2026.01 入医保",
+      "data_badge": "disclosure",
+      "data_badge_label": "公开",
+      "heat_score": 36,
+      "efficacy_highlight": "半衰期 204h · 52周 HbA1c -1.8%",
+      "share_note": "港交所半年报公开披露：2025 年 2 月启动商业化至 6 月底实现收入 5,644.6 万元人民币，毛利率 89.4%。2026 年 1 月起执行国家医保目录，进入院内放量期。",
+      "timeline": [
+        "2025.01 获批成人 2 型糖尿病",
+        "2025.02 商业化启动，H1 营收 5,644.6 万元",
+        "2026.01 正式纳入国家医保执行"
+      ],
+      "sources": [
+        { "label": "怡诺轻商业化进展（新浪财经）", "url": "https://finance.sina.com.cn/roll/2026-02-26/doc-inhpcusk4350072.shtml" },
+        { "label": "国内新获批 GLP-1 动态（腾讯网）", "url": "https://news.qq.com/rain/a/20260309A0520N00" }
+      ]
+    },
+    {
+      "id": "ecnoglutide",
+      "pipeline_id": 58,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 6,
+      "name": "埃诺格鲁肽",
+      "brand": "先颐达® / 先维盈®",
+      "company": "先为达生物 / 辉瑞",
+      "targets": "GLP-1R（cAMP偏向）",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["偏向型首创", "2027 医保"],
+      "launch_label": "2026.01 降糖 · 2026.03 减重",
+      "metric_primary": "爬坡期",
+      "metric_unit": "2026.05 上市",
+      "metric_secondary": "辉瑞独家商业化 · 11月纳入新版医保",
+      "data_badge": "launch",
+      "data_badge_label": "新上市",
+      "heat_score": 68,
+      "efficacy_highlight": "SLIMMER 48周减重 15.4%",
+      "share_note": "全球首个获批的 cAMP 偏向型 GLP-1RA。2026 年 1 月与 3 月先后获批 T2D 与减重，2 月与辉瑞达成最高 4.95 亿美元中国大陆独家商业化合作，5 月底上市，11 月纳入国家医保目录（2027.01.01 执行，限 T2D），暂未披露首期拆分销售额。",
+      "timeline": [
+        "2026.01.30 获批 T2D（先颐达®）",
+        "2026.03.06 获批体重管理（先维盈®）",
+        "2026.11.14 纳入新版国家医保（2027.01 执行）"
+      ],
+      "sources": [
+        { "label": "辉瑞中国携手先为达官方新闻稿", "url": "https://www.pfizer.com.cn/zh-hans/news/press-release/%E8%BE%89%E7%91%9E%E4%B8%AD%E5%9B%BD%E6%90%BA%E6%89%8B%E5%85%88%E4%B8%BA%E8%BE%BE%E7%94%9F%E7%89%A9%E5%8A%A0%E9%80%9F%E5%81%8F%E5%90%91%E5%9E%8Bglp-1%E5%95%86%E4%B8%9A%E5%8C%96%E8%BF%9B%E7%A8%8B" },
+        { "label": "2026 医保目录报道（联合早报）", "url": "https://www.zaobao.com.sg/news/china/story20261114-9997901" }
+      ]
+    },
+    {
+      "id": "beinaglutide",
+      "pipeline_id": 21,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 7,
+      "name": "贝那鲁肽",
+      "brand": "谊生泰® / 菲塑美®",
+      "company": "仁会生物",
+      "targets": "GLP-1R（全人源）",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["全人源短效", "待披露"],
+      "launch_label": "2016.12 降糖 · 2023.07 减重",
+      "metric_primary": "待披露",
+      "metric_unit": "非上市企业",
+      "metric_secondary": "短效日 3 次，受周制剂挤压",
+      "data_badge": "estimate",
+      "data_badge_label": "待披露",
+      "heat_score": 26,
+      "efficacy_highlight": "国产首款全人源 GLP-1 减重药",
+      "share_note": "仁会生物为非上市公司，公开渠道暂无经审计年度单品销售额。作为中国首个自主全人源 GLP-1 药物，其短效餐前注射频次面对周制剂竞争承压。",
+      "timeline": [
+        "2016.12 获批 2 型糖尿病（谊生泰®）",
+        "2023.07 获批减重适应症（菲塑美®）"
+      ],
+      "sources": [
+        { "label": "国家药监局公开信息", "url": "https://www.nmpa.gov.cn/" }
+      ]
+    },
+    {
+      "id": "pb-119",
+      "pipeline_id": 53,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 8,
+      "name": "维培那肽 (PB-119)",
+      "brand": "派达康®",
+      "company": "派格生物 / 腾瑞",
+      "targets": "GLP-1R",
+      "indications": ["diabetes"],
+      "tags": ["周制剂", "2027 医保"],
+      "launch_label": "2025.11.14 获批上市",
+      "metric_primary": "爬坡期",
+      "metric_unit": "首年商业化",
+      "metric_secondary": "2026.03 携手腾瑞 · 11月纳入医保",
+      "data_badge": "launch",
+      "data_badge_label": "新上市",
+      "heat_score": 32,
+      "efficacy_highlight": "长效降糖周制剂 · 减重拓展中",
+      "share_note": "2025 年 11 月获批用于成人 2 型糖尿病，2026 年 3 月与上海腾瑞制药达成中国大陆商业化合作，并进入 2026 年 11 月新版国家医保目录，暂未披露完整年度销售额。",
+      "timeline": [
+        "2025.11.14 获 NMPA 批准上市（派达康®）",
+        "2026.03 达成腾瑞制药商业化合作",
+        "2026.11 纳入新版国家医保目录"
+      ],
+      "sources": [
+        { "label": "派格生物港交所官方公告 (PDF)", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1114/2025111400385_c.pdf" },
+        { "label": "商业化进展报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260312A04O2U00" }
+      ]
+    },
+    {
+      "id": "exenatide-lixi",
+      "pipeline_id": 22,
+      "column": "single_inject",
+      "market_status": "approved",
+      "rank_order": 9,
+      "name": "艾塞那肽 / 利司那肽",
+      "brand": "百泌达® / 百达扬® / 利时敏®",
+      "company": "阿斯利康 / 赛诺菲",
+      "targets": "GLP-1R",
+      "indications": ["diabetes"],
+      "tags": ["一代老药", "萎缩退出"],
+      "launch_label": "2009 – 2018 获批",
+      "metric_primary": "< 2%",
+      "metric_unit": "份额测算",
+      "metric_secondary": "存量患者逐渐切换新一代长效药",
+      "data_badge": "estimate",
+      "data_badge_label": "测算",
+      "heat_score": 16,
+      "efficacy_highlight": "早期奠基产品，份额边缘化",
+      "share_note": "一代 GLP-1RA（含微球周制剂百达扬与日制剂利时敏）在中国市场份额已被司美格鲁肽、替尔泊肽及国产新药大幅替代。",
+      "timeline": [
+        "2009.08 百泌达® 率先进入中国",
+        "2017–2018 利时敏®、百达扬® 获批"
+      ],
+      "sources": [
+        { "label": "早期产品动态（生物通）", "url": "https://www.ebiotrade.com/newsf/2026-2/20260206085335045.htm" }
+      ]
+    },
+    {
+      "id": "sema-biosimilars",
+      "pipeline_id": 31,
+      "column": "single_inject",
+      "market_status": "pipeline",
+      "rank_order": 10,
+      "name": "司美格鲁肽仿制/改良群",
+      "brand": "九源 · 丽珠 · 石药 · 华东 · 联邦 · 天晴",
+      "company": "国产头部梯队（6+ 家 NDA）",
+      "targets": "GLP-1R（类似药/2.2类）",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["NDA 审评", "价格战前夜"],
+      "launch_label": "预计 2027.04 后首批",
+      "metric_primary": "2027 Q2+",
+      "metric_unit": "首证窗口预期",
+      "metric_secondary": "专利 2026.03 到期 · 数据保护至 2027.04",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 72,
+      "efficacy_highlight": "与原研等效 · 石药走化学合成2.2类",
+      "share_note": "原研诺和泰化合物专利已于 2026 年 3 月 20 日到期，但因中瑞自贸协定 6 年数据保护期（诺和泰 2021.04 获批 → 2027.04 届满），九源、丽珠等部分 3.3 类生物类似药审评节奏延后，有望于 2027 年起引发大规模可及性重塑。",
+      "timeline": [
+        "2024.04–06 九源、丽珠等多家受理 NDA",
+        "2025.08 石药改良型新药 NDA 获受理",
+        "2026.03.20 专利到期，预计 2027.04 后迎首证窗口"
+      ],
+      "sources": [
+        { "label": "九源/丽珠审评进度（腾讯网）", "url": "https://news.qq.com/rain/a/20260305A04REU00" },
+        { "label": "国产司美阵营进展（搜狐）", "url": "https://www.sohu.com/a/994507958_121303447" }
+      ]
+    },
+    {
+      "id": "gzr18",
+      "pipeline_id": null,
+      "column": "single_inject",
+      "market_status": "pipeline",
+      "rank_order": 11,
+      "name": "GZR18 博凡格鲁肽",
+      "brand": "在研（双周 / 月制剂探索）",
+      "company": "甘李药业",
+      "targets": "GLP-1R（超长效单靶）",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["双周/月制", "III 期临床"],
+      "launch_label": "预计 2027–2028",
+      "metric_primary": "-17~18%",
+      "metric_unit": "30–35周参考",
+      "metric_secondary": "单靶点中少见超长效 · 同步推进美国 II 期",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 60,
+      "efficacy_highlight": "早期数据减重达 17%–18%+",
+      "share_note": "严谨归类：GZR18 为单靶点超长效 GLP-1R 激动剂，以「每两周/每月一次」给药频率直接对标次世代双靶点产品，当前中国减重 III 期（GRADUAL 系列）正在推进中。",
+      "timeline": [
+        "2024–2025 Ib/IIa 与 IIb 期读出亮眼减重数据",
+        "2026 中国 III 期全面推进，美国 II 期并行"
+      ],
+      "sources": [
+        { "label": "国家药监局临床试验公示", "url": "https://www.nmpa.gov.cn/" }
+      ]
+    },
+    {
+      "id": "tirzepatide",
+      "pipeline_id": 2,
+      "column": "dual_inject",
+      "market_status": "approved",
+      "rank_order": 1,
+      "name": "替尔泊肽",
+      "brand": "穆峰达® (Mounjaro)",
+      "company": "礼来",
+      "targets": "GLP-1R / GIPR",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["全球药王", "2026 医保"],
+      "launch_label": "2024.07 减重 · 2025.01 上市",
+      "metric_primary": "$25.82亿",
+      "metric_unit": "礼来中国 9M26",
+      "metric_secondary": "同比 +75%（Q3 单季 $9.47亿 +69%）",
+      "data_badge": "disclosure",
+      "data_badge_label": "公开·公司",
+      "heat_score": 100,
+      "efficacy_highlight": "52周减重 22.5% · 全球 2025 登顶 $365亿",
+      "share_note": "礼来财报未拆分中国区单品金额，此数值为礼来中国区整体收入（含全产品线），核心增速动能明确由穆峰达 2026.01.01 纳入国家医保并大幅降价（约 70%）后「以价换量」驱动，叠加减重自费端高速扩容。",
+      "timeline": [
+        "2024.07 中国获批减重适应症",
+        "2025.01 中国正式商业化上市（穆峰达®）",
+        "2026.01.01 医保降价执行，8 月 FDA 批 CVOT 适应症"
+      ],
+      "sources": [
+        { "label": "礼来财报与季度业绩", "url": "https://investor.lilly.com/financial-information/quarterly-results" },
+        { "label": "FDA 批穆峰达心血管获益（礼来官方）", "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-mounjaro-tirzepatide-reduce-cardiovascular" }
+      ]
+    },
+    {
+      "id": "mazdutide",
+      "pipeline_id": 3,
+      "column": "dual_inject",
+      "market_status": "approved",
+      "rank_order": 2,
+      "name": "玛仕度肽",
+      "brand": "信尔美®",
+      "company": "信达生物 / 礼来",
+      "targets": "GLP-1R / GCGR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["全球首创双靶", "2027 医保"],
+      "launch_label": "2025.06 减重 · 2025.09 降糖",
+      "metric_primary": "约 ¥15–18亿",
+      "metric_unit": "2026 券商测算",
+      "metric_secondary": "2025 起步约 ¥6亿 · 2026.11 入医保(T2D)",
+      "data_badge": "estimate",
+      "data_badge_label": "测算",
+      "heat_score": 88,
+      "efficacy_highlight": "9mg 60周减重 18.55% · 肝脂 ↓73%+",
+      "share_note": "全球首个获批的 GLP-1R/GCGR 双靶点激动剂。信达生物财报未单拆单品营收（2025 全年产品收入 118.96 亿元，+44.6%；2026 Q3 单季产品收入超 47 亿元）；海通国际等机构公开测算其 2025 年约 6 亿元起步，2026 年冲刺 15–18 亿元+。2026.11 纳入医保（2027.01 执行，限 T2D），9mg GLORY-2 申请已受理。",
+      "timeline": [
+        "2025.06.27 中国获批成人长期体重管理（6mg）",
+        "2025.09 获批成人 2 型糖尿病",
+        "2026.11.14 纳入新版国家医保（2027.01 执行）"
+      ],
+      "sources": [
+        { "label": "玛仕度肽纳入医保报道（新华网）", "url": "https://www.news.cn/health/20261113/511b4ace47e24a509dfc8e33460ee8f2/c.html" },
+        { "label": "国家医保局官方发布", "url": "https://www.nhsa.gov.cn/" }
+      ]
+    },
+    {
+      "id": "hrs9531",
+      "pipeline_id": 10,
+      "column": "dual_inject",
+      "market_status": "pipeline",
+      "rank_order": 3,
+      "name": "HRS9531 瑞普泊肽",
+      "brand": "NDA 审评中",
+      "company": "恒瑞医药",
+      "targets": "GLP-1R / GIPR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["《JAMA》发表", "减重 NDA"],
+      "launch_label": "预计 2027 上市",
+      "metric_primary": "-19.2%",
+      "metric_unit": "48周减重",
+      "metric_secondary": "II期 8mg 36周 22.8% · T2D 胜司美 1mg",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 84,
+      "efficacy_highlight": "GEMINI-1 48周 19.2% · 2026.11 发《JAMA》",
+      "share_note": "国产进度最靠前的 GLP-1/GIP 双靶点之一，减重 NDA 已获 NMPA 受理。2026 年 7–8 月两项 T2D III 期先后达主要终点（303 研究 HbA1c 降 2.78% 优于司美 1mg）；海外权益已授权美国 Kailera Therapeutics。",
+      "timeline": [
+        "2025 下半年减重 NDA 获 NMPA 受理",
+        "2026.07–08 T2D III 期先后达标",
+        "2026.11 GEMINI-1 数据登顶《JAMA》"
+      ],
+      "sources": [
+        { "label": "恒瑞医药官方新闻发布", "url": "https://www.hengrui.com/media/detail-1005.html" },
+        { "label": "HRS9531 进展报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260309A07IHA00" }
+      ]
+    },
+    {
+      "id": "bgm0504",
+      "pipeline_id": 12,
+      "column": "dual_inject",
+      "market_status": "pipeline",
+      "rank_order": 4,
+      "name": "BGM0504 注射液",
+      "brand": "NDA 审评中",
+      "company": "博瑞医药",
+      "targets": "GLP-1R / GIPR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["EASD LBA", "减重 NDA"],
+      "launch_label": "2026.06 受理 · 预计 2027",
+      "metric_primary": "-19.2%",
+      "metric_unit": "52周减重",
+      "metric_secondary": "EASD 2026 口头报告 · 双适应症推进",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 76,
+      "efficacy_highlight": "52周减重最高 19.2%",
+      "share_note": "2026 年 6 月减重 NDA 获受理，同年 10 月在 EASD 年会以 LBA 口头报告发布 52 周 III 期结果，与恒瑞 HRS9531 构成国产 GIP/GLP-1 第一冲刺集团。",
+      "timeline": [
+        "2026.06 减重 NDA 获 NMPA 受理",
+        "2026.10 EASD 年会 LBA 口头报告"
+      ],
+      "sources": [
+        { "label": "经济参考报/新华网报道", "url": "http://jjckb.xinhuanet.com/20261013/74150e3ffeb14dcbbbbfd3b87f85feca/c.html" },
+        { "label": "博瑞医药进展（凤凰网财经）", "url": "https://finance.ifeng.com/c/8rFQr5y6cfi" }
+      ]
+    },
+    {
+      "id": "ray1225",
+      "pipeline_id": 15,
+      "column": "dual_inject",
+      "market_status": "pipeline",
+      "rank_order": 5,
+      "name": "RAY1225",
+      "brand": "III 期顶线达标",
+      "company": "众生睿创 / 齐鲁 · 艾伯维",
+      "targets": "GLP-1R / GIPR（Q2W）",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["双周制剂", "$22亿出海"],
+      "launch_label": "预计 2027–2028",
+      "metric_primary": "-22.24%",
+      "metric_unit": "52周 9mg",
+      "metric_secondary": "国内携手齐鲁 · 海外 22亿美元授艾伯维",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 86,
+      "efficacy_highlight": "REBUILDING-2 52周减重 22.24%",
+      "share_note": "国产超长效双靶点黑马，支持每两周一次给药。2026.01 与齐鲁达成国内商业化合作（最高 10 亿元）；10 月减重 III 期顶线 52 周 9mg 减重 22.24%；12 月以 1.5 亿美元首付款+最高 20.5 亿美元里程碑授权艾伯维。",
+      "timeline": [
+        "2026.01 与齐鲁制药达成国内合作",
+        "2026.10 减重 III 期顶线达标 22.24%",
+        "2026.12 重磅 BD 授权艾伯维（$22亿总额）"
+      ],
+      "sources": [
+        { "label": "RAY1225 商业化合作报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260123A06NNM00" },
+        { "label": "众生睿创交易报道（新浪财经）", "url": "https://finance.sina.com.cn/jjxw/2026-01-23/doc-inhiiipq1826677.shtml" }
+      ]
+    },
+    {
+      "id": "survodutide",
+      "pipeline_id": 45,
+      "column": "dual_inject",
+      "market_status": "pipeline",
+      "rank_order": 6,
+      "name": "Survodutide",
+      "brand": "BI 456906",
+      "company": "勃林格殷格翰",
+      "targets": "GLP-1R / GCGR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["NEJM 发表", "护肝王者"],
+      "launch_label": "预计 2027 申报/上市",
+      "metric_primary": "-16.6%",
+      "metric_unit": "76周减重",
+      "metric_secondary": "MASLD 肝脂降≥30% 达 84.2%",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 66,
+      "efficacy_highlight": "肝脏脂肪下降突出，胃肠停药率 ~19%",
+      "share_note": "2026 ADA 年会发布 SYNCHRONIZE III 期完整结果并同步发表于《NEJM》/《Nature Medicine》。SYNCHRONIZE-1（76周）减重 16.6%、SYNCHRONIZE-2（T2D）13.1%，MASLD 代谢肝病差异化极强。",
+      "timeline": [
+        "2026.06 ADA 发布 III 期完整结果",
+        "预计 2027 推进全球与中国上市申报"
+      ],
+      "sources": [
+        { "label": "勃林格殷格翰官方 III 期发布", "url": "https://www.boehringer-ingelheim.com/human-health/crm-health/metabolic-health/survodutide-phase-3-fat-loss-obesity-dual-agonist-data" }
+      ]
+    },
+    {
+      "id": "hdm1005",
+      "pipeline_id": 17,
+      "column": "dual_inject",
+      "market_status": "pipeline",
+      "rank_order": 7,
+      "name": "HDM1005 / 诺利糖肽",
+      "brand": "III 期推进矩阵",
+      "company": "华东医药 / 恒瑞医药",
+      "targets": "GIP/GLP-1 · GCG/GLP-1",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["双靶梯队", "III 期临床"],
+      "launch_label": "预计 2027–2028+",
+      "metric_primary": "III 期",
+      "metric_unit": "期中达标",
+      "metric_secondary": "华东 HDM1005 达 40周终点期中分析",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 48,
+      "efficacy_highlight": "本土巨头双靶点纵深布局",
+      "share_note": "华东医药 HDM1005（GLP-1R/GIPR 长效多肽）2026 年减重 III 期达成 40 周期中分析，T2D II 期完成入组；恒瑞诺利糖肽（GLP-1R/GCGR）亦在 III 期推进中。",
+      "timeline": [
+        "2026 HDM1005 中国减重 III 期达成 40 周分析",
+        "诺利糖肽减重+降糖双适应症 III 期推进"
+      ],
+      "sources": [
+        { "label": "华东医药管线进展（新浪财经）", "url": "https://finance.sina.com.cn/jjxw/2026-03-10/doc-inhqpaer6253719.shtml" }
+      ]
+    },
+    {
+      "id": "cagrisema",
+      "pipeline_id": 7,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 1,
+      "name": "CagriSema",
+      "brand": "Glemway®（美国已获批）",
+      "company": "诺和诺德",
+      "targets": "GLP-1R / Amylin 复方",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["美国 2026.12 批", "减脂保肌"],
+      "launch_label": "美 2026.12 批 · 中推进中",
+      "metric_primary": "-22.7%",
+      "metric_unit": "68周减重",
+      "metric_secondary": "REDEFINE-1 标杆数据 · 中国注册冲刺",
+      "data_badge": "pipeline",
+      "data_badge_label": "美批/中研",
+      "heat_score": 92,
+      "efficacy_highlight": "全球首个获批 GLP-1/胰淀素复方",
+      "share_note": "严格口径：2026 年 12 月 17 日刚刚获得美国 FDA 批准上市（商品名 Glemway®），但中国大陆尚未获批，因此归入「冲刺上市 · 未来梯队」。核心卖点为司美格鲁肽+卡格列肽双机制协同减脂保肌。",
+      "timeline": [
+        "2025 REDEFINE-1 III 期达 22.7% 平均减重",
+        "2026.12.17 美国 FDA 批准上市（Glemway®）",
+        "中国国际多中心 III 期及注册稳步推进"
+      ],
+      "sources": [
+        { "label": "诺和诺德官方 FDA 获批新闻稿", "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/FDA-approves-Novos-Glemway-CagriSema-the-first-dual-GLP-1-and-amylin-peptide-combination-treatment-for-weight-loss.html" }
+      ]
+    },
+    {
+      "id": "retatrutide",
+      "pipeline_id": 8,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 2,
+      "name": "Retatrutide (瑞他鲁肽)",
+      "brand": "全球疗效之巅",
+      "company": "礼来",
+      "targets": "GLP-1R / GIPR / GCGR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["三靶点", "头对头胜替尔"],
+      "launch_label": "拟 2027Q1 报 FDA",
+      "metric_primary": "-28.9%",
+      "metric_unit": "非糖 80周",
+      "metric_secondary": "TRIUMPH-5 全组 25.7% vs 替尔泊肽 20.3%",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 100,
+      "efficacy_highlight": "史上首个头对头击败 Zepbound 的减重药",
+      "share_note": "2026 年 12 月礼来公布 TRIUMPH-5 头对头 III 期重磅结果：80 周平均减重 25.7%（非糖尿病亚组 28.9%），显著优于替尔泊肽 20.3%（非糖尿病 23.5%）。计划 2027 年 Q1 递交 FDA BLA，中国同步推进临床与新适应症。",
+      "timeline": [
+        "2026 全年 TRIUMPH-1/2/3/4 陆续达标",
+        "2026.12 TRIUMPH-5 头对头击败替尔泊肽",
+        "预计 2027Q1 递交 FDA BLA"
+      ],
+      "sources": [
+        { "label": "礼来 PR Newswire TRIUMPH-5 官方发布", "url": "https://www.prnewswire.com/news-releases/lillys-retatrutide-is-the-first-therapy-to-deliver-superior-weight-loss-vs-zepbound-tirzepatide-in-head-to-head-phase-3-trial-302958333.html" }
+      ]
+    },
+    {
+      "id": "ubt251",
+      "pipeline_id": 60,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 3,
+      "name": "UBT251",
+      "brand": "国产三靶点领跑者",
+      "company": "联邦制药 / 诺和诺德",
+      "targets": "GLP-1R / GIPR / GCGR",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["三靶点", "出海诺和诺德"],
+      "launch_label": "III 期 · 预计 2027–28",
+      "metric_primary": "-19.7%",
+      "metric_unit": "24周 II期",
+      "metric_secondary": "短期降幅极猛 · 中/外同步推进 III 期",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 86,
+      "efficacy_highlight": "中国 II 期仅 24 周平均减重 19.7%",
+      "share_note": "联邦制药自主研发的三靶点激动剂，大中华区以外全球权益已授权诺和诺德。2026 年 2 月公布中国 II 期积极顶线（24 周最高平均减重 19.7%），现已全面进入中国肥胖/T2D/OSA III 期临床。",
+      "timeline": [
+        "2025 大中华区外权益授权诺和诺德",
+        "2026.02 中国 II 期 24 周 19.7% 顶线达标",
+        "2026 全面启动多项 III 期临床"
+      ],
+      "sources": [
+        { "label": "国际科技创新中心 UBT251 报道", "url": "https://www.ncsti.gov.cn/kjdt/scyq/wlkxc/wldt/202602/t20260226_239045.html" }
+      ]
+    },
+    {
+      "id": "maritide",
+      "pipeline_id": 48,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 4,
+      "name": "MariTide (AMG133)",
+      "brand": "月度超长效偶联",
+      "company": "安进 (Amgen)",
+      "targets": "GIPR 拮抗 / GLP-1R 偶联",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["每月一针", "III 期临床"],
+      "launch_label": "预计 2027+ 读出",
+      "metric_primary": "Q4W+",
+      "metric_unit": "超长给药周期",
+      "metric_secondary": "MARITIME III 期项目含渐进滴定优化耐受",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 70,
+      "efficacy_highlight": "罕见 GIPR 拮抗机制 · 抗体偶联平台",
+      "share_note": "安进 2026 年全面推进 MARITIME-1（NCT06858839）、MARITIME-SWITCH 及 MARITIME-CV 等全球 III 期临床，核心壁垒为每月一次或更低频次注射。",
+      "timeline": [
+        "2026 MARITIME 系列 III 期全球推进",
+        "预计 2027 起陆续读出核心终点"
+      ],
+      "sources": [
+        { "label": "ClinicalTrials.gov MARITIME-1 登记", "url": "https://clinicaltrials.gov/study/NCT06858839" }
+      ]
+    },
+    {
+      "id": "amycretin-inj",
+      "pipeline_id": 61,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 5,
+      "name": "Amycretin（单分子）",
+      "brand": "皮下+口服双剂型",
+      "company": "诺和诺德",
+      "targets": "GLP-1R / Amylin 单分子",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["双靶单分子", "III 期启动"],
+      "launch_label": "预计 2028+",
+      "metric_primary": "III 期",
+      "metric_unit": "双剂型并行",
+      "metric_secondary": "接棒 CagriSema 的下一代战略管线",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 68,
+      "efficacy_highlight": "单分子同步激活 GLP-1 与胰淀素受体",
+      "share_note": "相比 CagriSema 的双药复方，Amycretin 采用单分子结构设计，兼顾工艺效率与减脂保肌效果。诺和诺德已于 2026 年推进皮下与口服双剂型进入 III 期临床。",
+      "timeline": [
+        "2025 早期临床展现高效快速减重信号",
+        "2026 诺和诺德启动皮下与口服 III 期计划"
+      ],
+      "sources": [
+        { "label": "Endpoints News Amycretin III期报道", "url": "https://endpoints.news/novo-nordisk-plans-phase-3-trials-of-oral-injectable-amycretin/" }
+      ]
+    },
+    {
+      "id": "dr10624-mwn101",
+      "pipeline_id": 19,
+      "column": "next_gen",
+      "market_status": "pipeline",
+      "rank_order": 6,
+      "name": "DR10624 / MWN101",
+      "brand": "国产次世代三靶矩阵",
+      "company": "华东道尔 / 民为乐普",
+      "targets": "FGF21 · 三靶点",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["II 期临床", "头对头司美"],
+      "launch_label": "预计 2028+",
+      "metric_primary": "II 期",
+      "metric_unit": "差异化探索",
+      "metric_secondary": "DR10624 首创 FGF21 三靶 · MWN101 对决司美",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 44,
+      "efficacy_highlight": "兼顾 MASH 护肝与深度代谢修复",
+      "share_note": "DR10624（华东医药/道尔生物）为全球首创 FGF21R/GCGR/GLP-1R 三靶点，瞄准减脂护肝；MWN101（乐普医疗/民为生物）于 2026.03 启动对比司美格鲁肽 II 期头对头研究。",
+      "timeline": [
+        "2026.01 DR10624 推进中国 II 期",
+        "2026.03 MWN101 启动头对头司美 II 期"
+      ],
+      "sources": [
+        { "label": "DR10624 研发报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260114A05IER00" }
+      ]
+    },
+    {
+      "id": "oral-semaglutide",
+      "pipeline_id": 25,
+      "column": "oral",
+      "market_status": "approved",
+      "rank_order": 1,
+      "name": "口服司美格鲁肽",
+      "brand": "诺和忻® / Wegovy 口服片",
+      "company": "诺和诺德",
+      "targets": "GLP-1R（口服多肽）",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["降糖已上市", "减重受理"],
+      "launch_label": "降糖 2024 批 · 减重 2026.08 受理",
+      "metric_primary": "256亿 DKK",
+      "metric_unit": "9M26 全球合计",
+      "metric_secondary": "口服降糖 147.4亿 + 口服减重 108.7亿（中国未单拆）",
+      "data_badge": "disclosure",
+      "data_badge_label": "公开·全球",
+      "heat_score": 82,
+      "efficacy_highlight": "口服减重 68周 13.6–16.6% · 2026.08 批 CV",
+      "share_note": "中国已上市诺和忻®（降糖，2024 获批、2025 上市，2026.08 增批降低心血管风险）；口服 Wegovy 减重片于 2026.01 在美上市爆发，中国于 2026.08 获受理审评中。由于财报未拆分中国口服单品金额，展示 2026 前三季度全球口径合计销售额以供参考。",
+      "timeline": [
+        "2024 诺和忻® 中国获批降糖，2025 全面上市",
+        "2026.01 口服 Wegovy 在美国上市放量",
+        "2026.08 中国增批 CV 获益，减重片受理"
+      ],
+      "sources": [
+        { "label": "诺和诺德财报入口", "url": "https://www.novonordisk.com/investors/annual-report.html" },
+        { "label": "口服司美进展（腾讯网）", "url": "https://news.qq.com/rain/a/20260226A070ZW00" }
+      ]
+    },
+    {
+      "id": "orforglipron",
+      "pipeline_id": 9,
+      "column": "oral",
+      "market_status": "approved",
+      "rank_order": 2,
+      "name": "Orforglipron",
+      "brand": "穆优达® (中国) / Foundayo™ (美)",
+      "company": "礼来",
+      "targets": "GLP-1R（口服小分子）",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["首款口服减重", "免空腹"],
+      "launch_label": "中国 2026.11.12 获批",
+      "metric_primary": "刚上市",
+      "metric_unit": "2026.12 供货",
+      "metric_secondary": "打破注射垄断 · 美 T2D 已于 12.11 获批",
+      "data_badge": "launch",
+      "data_badge_label": "新上市",
+      "heat_score": 94,
+      "efficacy_highlight": "非肽口服小分子，产能/冷链壁垒骤降",
+      "share_note": "中国首个获批用于成人长期体重管理的口服 GLP-1 药物！2026 年 11 月 12 日获 NMPA 批准（穆优达®），12 月初启动全国商业供货，免严格空腹饮水限制。美国 Foundayo™ 已先后获批减重（04.01）与 T2D（12.11）。刚上市尚无季度财报数据。",
+      "timeline": [
+        "2026.04.01 美国 FDA 获批减重",
+        "2026.11.12 中国 NMPA 批准减重（穆优达®）",
+        "2026.12 全国商业供货，美国获批 T2D"
+      ],
+      "sources": [
+        { "label": "礼来官方 Foundayo 获批公告", "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayotm-orforglipron-only-glp-1-pill" },
+        { "label": "中国 NMPA 获批报道（Treated in China）", "url": "https://treatedinchina.com/en/orforglipron-china-nmpa-approval-weight-management/" }
+      ]
+    },
+    {
+      "id": "hdm1002",
+      "pipeline_id": 18,
+      "column": "oral",
+      "market_status": "pipeline",
+      "rank_order": 3,
+      "name": "HDM1002 (卡维列隆)",
+      "brand": "国产口服先锋",
+      "company": "华东医药",
+      "targets": "GLP-1R（口服小分子）",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["减重 NDA 受理", "护肝保肌"],
+      "launch_label": "2026.11 受理 · 预计 2027",
+      "metric_primary": "-12.2%",
+      "metric_unit": "52周 400mg",
+      "metric_secondary": "无明显平台期 · 减脂保肌 & 降肝脂",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 80,
+      "efficacy_highlight": "52周 ≥10% 达标率 53.9%",
+      "share_note": "2026 年 9 月公布中国减重 III 期顶线：44 周 400mg 减重 10.7%，52 周持续下降至 12.2% 且无平台期；11 月减重 NDA 已获 NMPA 受理，成为国产进度最快的口服小分子 GLP-1 之一。",
+      "timeline": [
+        "2026.09 中国减重 III 期顶线大获成功",
+        "2026.11 长期体重管理 NDA 获 NMPA 受理"
+      ],
+      "sources": [
+        { "label": "华东医药口服进展（腾讯网）", "url": "https://news.qq.com/rain/a/20260310A06TA400" },
+        { "label": "华东医药研发动态（凤凰网）", "url": "https://biz.ifeng.com/c/8rNxjnOHWMn" }
+      ]
+    },
+    {
+      "id": "hrs-7535",
+      "pipeline_id": 11,
+      "column": "oral",
+      "market_status": "pipeline",
+      "rank_order": 4,
+      "name": "HRS-7535",
+      "brand": "HARBOR-1 顶线阳性",
+      "company": "恒瑞医药",
+      "targets": "GLP-1R（口服小分子）",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["III 期达标", "肝脏安全佳"],
+      "launch_label": "申报冲刺 · 预计 2027",
+      "metric_primary": "-11.1%",
+      "metric_unit": "50周 180mg",
+      "metric_secondary": "44周主要终点 10.9% · ≥5% 达标 68.2%",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 76,
+      "efficacy_highlight": "HARBOR-1 44周 10.9% / 50周 11.1%",
+      "share_note": "2026 年 7 月公布中国减重 III 期（HARBOR-1）积极顶线，肝脏安全性良好、无新安全信号，恒瑞推进体重管理上市申报并同步开展 T2D 与肾病临床。",
+      "timeline": [
+        "2026.07 HARBOR-1 中国 III 期达主要终点",
+        "2026 下半年推进减重上市申报准备"
+      ],
+      "sources": [
+        { "label": "恒瑞口服小分子报道（腾讯网）", "url": "https://news.qq.com/rain/a/20260128A04D9R00" }
+      ]
+    },
+    {
+      "id": "amycretin-oral",
+      "pipeline_id": 61,
+      "column": "oral",
+      "market_status": "pipeline",
+      "rank_order": 5,
+      "name": "Amycretin（口服片）",
+      "brand": "次世代口服双靶",
+      "company": "诺和诺德",
+      "targets": "GLP-1R / Amylin 口服",
+      "indications": ["obesity", "diabetes"],
+      "tags": ["口服双靶", "III 期启动"],
+      "launch_label": "预计 2028+",
+      "metric_primary": "-13%+",
+      "metric_unit": "早期 12周",
+      "metric_secondary": "突破口服单靶疗效天花板",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 72,
+      "efficacy_highlight": "口服药首次进入 GLP-1/胰淀素双机制",
+      "share_note": "诺和诺德将口服 Amycretin 与皮下版同步推入 III 期临床，早期小样本研究展现出惊人的短期减重斜率，被视为未来口服市场反击礼来穆优达的王牌。",
+      "timeline": [
+        "早期 I 期 12 周减重数据惊艳",
+        "2026 诺和诺德推进 III 期临床启动"
+      ],
+      "sources": [
+        { "label": "Endpoints News 官方报道", "url": "https://endpoints.news/novo-nordisk-plans-phase-3-trials-of-oral-injectable-amycretin/" }
+      ]
+    },
+    {
+      "id": "bgm0504-oral",
+      "pipeline_id": 12,
+      "column": "oral",
+      "market_status": "pipeline",
+      "rank_order": 6,
+      "name": "BGM0504 口服片剂",
+      "brand": "双靶口服探索",
+      "company": "博瑞医药",
+      "targets": "GLP-1R / GIPR 口服",
+      "indications": ["diabetes", "obesity"],
+      "tags": ["口服双靶", "早期临床"],
+      "launch_label": "2026.10 批临床(T2D)",
+      "metric_primary": "I 期",
+      "metric_unit": "稀缺机制",
+      "metric_secondary": "中美同步探索口服 GIP/GLP-1 双靶",
+      "data_badge": "pipeline",
+      "data_badge_label": "预期",
+      "heat_score": 38,
+      "efficacy_highlight": "全球少有的口服多肽双靶路线",
+      "share_note": "博瑞在注射液减重 NDA 审评的同时，推进 BGM0504 口服片剂中美临床，2026 年 10 月国内 T2D 临床申请获批。",
+      "timeline": [
+        "2026 中美口服片剂 I 期稳步推进",
+        "2026.10 中国 T2D 口服适应症获批临床"
+      ],
+      "sources": [
+        { "label": "经济参考报/新华网报道", "url": "http://jjckb.xinhuanet.com/20261013/74150e3ffeb14dcbbbbfd3b87f85feca/c.html" }
+      ]
+    }
+  ],
+  "sources_summary": [
+    { "name": "药智全终端数据（财联社援引）", "scope": "2025 全年 ¥137亿 / 2026H1 ¥111亿", "type": "disclosure", "url": "https://www.cls.cn/" },
+    { "name": "诺和诺德 2025 年报及 2026Q3 财报", "scope": "2025 Region China 司美 68.15亿 DKK；9M26 大中华区 147.78亿 DKK", "type": "disclosure", "url": "https://www.novonordisk.com/investors/annual-report.html" },
+    { "name": "礼来 2026Q3 财报", "scope": "9M26 中国区收入 $25.82亿 (+75%)；Q3 $9.47亿 (+69%)", "type": "disclosure", "url": "https://investor.lilly.com/financial-information/quarterly-results" },
+    { "name": "新华网 / 国家医保局", "scope": "2026.11 新版国家医保目录（玛仕度肽/埃诺格鲁肽/维培那肽）", "type": "disclosure", "url": "https://www.news.cn/health/20261113/511b4ace47e24a509dfc8e33460ee8f2/c.html" },
+    { "name": "礼来 PR Newswire", "scope": "Retatrutide TRIUMPH-5 头对头 25.7% / 28.9%", "type": "disclosure", "url": "https://www.prnewswire.com/news-releases/lillys-retatrutide-is-the-first-therapy-to-deliver-superior-weight-loss-vs-zepbound-tirzepatide-in-head-to-head-phase-3-trial-302958333.html" },
+    { "name": "诺和诺德官方新闻稿", "scope": "CagriSema (Glemway®) 2026.12.17 美国 FDA 获批", "type": "disclosure", "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/FDA-approves-Novos-Glemway-CagriSema-the-first-dual-GLP-1-and-amylin-peptide-combination-treatment-for-weight-loss.html" },
+    { "name": "券商研报与米内网/PDB公开历史数据", "scope": "单品中国份额区间测算、信尔美 2025/2026 销售测算", "type": "estimate", "url": "https://www.nmpa.gov.cn/" }
+  ]
+}

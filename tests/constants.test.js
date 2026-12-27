@@ -1,10 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   normalizeStage, getStageWeight, isApprovedStage, isChineseCompany,
   getStageClass, getLastUpdated, normalizeIndicationValue,
   parseApprovalDateValue, compareProductsByApprovalDate, getCompanyType,
 } from '../src/shared/constants.js';
+import { NAV_ITEMS } from '../src/shared/site-shell.js';
 
 describe('normalizeStage', () => {
   it('returns approved for 已上市', () => assert.equal(normalizeStage('已上市'), 'approved'));
@@ -67,4 +70,51 @@ describe('getCompanyType', () => {
   it('identifies international', () => assert.equal(getCompanyType('诺和诺德'), 'international'));
   it('identifies biosimilar', () => assert.equal(getCompanyType('华东医药'), 'biosimilar'));
   it('identifies domestic_innovator', () => assert.equal(getCompanyType('信达生物'), 'domestic_innovator'));
+});
+
+
+describe('china-market.json integrity', () => {
+  const dataPath = resolve(process.cwd(), 'data/china-market.json');
+  const market = JSON.parse(readFileSync(dataPath, 'utf-8'));
+
+  it('has metadata last_updated and 4 columns', () => {
+    assert.equal(market.metadata.last_updated, '2026-12-27');
+    assert.equal(market.columns.length, 4);
+    assert.deepEqual(
+      market.columns.map((c) => c.id),
+      ['single_inject', 'dual_inject', 'next_gen', 'oral'],
+    );
+  });
+
+  it('has valid product entries with real http(s) source URLs', () => {
+    assert.ok(market.products.length >= 25);
+    const validCols = new Set(market.columns.map((c) => c.id));
+    for (const p of market.products) {
+      assert.ok(p.id && p.name && p.company, `missing identity for ${p.id}`);
+      assert.ok(validCols.has(p.column), `invalid column for ${p.id}`);
+      assert.ok(['approved', 'pipeline'].includes(p.market_status), `invalid status for ${p.id}`);
+      assert.ok(p.metric_primary && p.launch_label, `missing metric/launch for ${p.id}`);
+      for (const s of p.sources || []) {
+        assert.match(s.url, /^https?:\/\//, `bad source URL on ${p.id}: ${s.url}`);
+      }
+    }
+  });
+
+  it('keeps pipeline.json at 56 products and pipeline.html present', () => {
+    const pipeline = JSON.parse(readFileSync(resolve(process.cwd(), 'data/pipeline.json'), 'utf-8'));
+    assert.equal(pipeline.products.length, 56);
+    assert.ok(existsSync(resolve(process.cwd(), 'pipeline.html')));
+  });
+});
+
+describe('site navigation', () => {
+  it('exposes expected top-level routes including /pipeline', () => {
+    const hrefs = NAV_ITEMS.map((item) => item.href);
+    assert.ok(hrefs.includes('/'));
+    assert.ok(hrefs.includes('/pipeline'));
+    assert.ok(hrefs.includes('/competitor-analysis'));
+    assert.ok(hrefs.includes('/visualization'));
+    assert.ok(hrefs.includes('/predictor'));
+    assert.ok(hrefs.includes('/about'));
+  });
 });

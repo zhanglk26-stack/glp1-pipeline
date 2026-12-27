@@ -91,21 +91,23 @@
 
 ```
 glp1-pipeline/
-├── index.html          # 主页面
-├── predictor.html      # 智能匹配页面
-├── about.html          # 关于页面
-├── visualization.html  # 靶点矩阵可视化
-├── favicon.ico         # 网站图标
+├── index.html               # 新首页：中国 GLP-1 市场竞争 · 燃脂火焰图谱
+├── pipeline.html            # 完整数据库：56 款管线筛选/排序/详情（/pipeline）
+├── competitor-analysis.html # 玛仕度肽竞品分析（/competitor-analysis）
+├── visualization.html       # 靶点-阶段气泡矩阵（/visualization）
+├── predictor.html           # 智能匹配器（/predictor）
+├── about.html               # 关于页面（/about）
+├── favicon.ico              # 网站图标
 ├── css/
-│   ├── style.css       # 站点样式
-│   └── tailwind.css    # 构建产物
-├── js/
-│   ├── app.js          # 主页面交互逻辑
-│   ├── predictor.js    # 智能匹配逻辑
-│   └── lib/            # 本地依赖库
+│   ├── style.css            # 站点通用与黑曜石主题样式
+│   └── flame.css            # 首页燃脂火焰图谱独立样式
+├── src/
+│   ├── pages/               # flame.js / main.js / visualization.js / predictor.js / about.js
+│   └── shared/              # site-shell.js / constants.js / utils.js
 ├── data/
-│   ├── pipeline.json            # 主数据文件
-│   └── predictor-profiles.json  # 匹配页补充参数
+│   ├── china-market.json    # 中国市场竞争图谱数据（含口径标识与来源）
+│   ├── pipeline.json        # 56 款全局管线主数据
+│   └── predictor-profiles.json
 └── README.md
 ```
 
