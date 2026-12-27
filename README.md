@@ -3,26 +3,26 @@
 全球GLP-1靶点药物研发进展追踪平台 - 多靶点创新 · 中国突破
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Data](https://img.shields.io/badge/data-55%20products-green.svg)
+![Data](https://img.shields.io/badge/data-56%20products-green.svg)
 ![China](https://img.shields.io/badge/China-34%20products-red.svg)
-![Multi-target](https://img.shields.io/badge/Multi--target-19%20products-purple.svg)
+![Multi-target](https://img.shields.io/badge/Multi--target-20%20products-purple.svg)
 
 ## 🌐 在线访问
 
-**部署地址**: `https://glp1-pipeline.pages.dev` (部署后生效)
+**部署地址**: `https://glp1.zlkai.cn`
 
 ## 📊 数据覆盖
 
 | 指标 | 数值 |
 |------|------|
-| 总产品数 | 55 |
+| 总产品数 | 56 |
 | 中国产品 | 34 |
-| 全球产品 | 21 |
-| 多靶点产品 | 19 |
+| 全球产品 | 22 |
+| 多靶点产品 | 20 |
 | GCG靶点产品 | 10 |
 | 已上市 | 17 |
 | III期临床 | 13 |
-| NDA申报中 | 9 |
+| NDA申报中 | 10 |
 
 ### 🎯 多靶点产品亮点
 
@@ -61,8 +61,9 @@
    - 选择 **Connect to Git**
    - 授权 GitHub 并选择 `glp1-pipeline` 仓库
    - 构建设置:
-     - Build command: (留空，纯静态)
-     - Build output directory: `/`
+     - Build command: `npm run build`
+     - Build output directory: `dist`
+     - ⚠️ 不要把发布目录设为 `/`，本项目已迁移到 Vite，直接发布源码根目录会导致 CSS/JS 模块 MIME 报错且页面白屏。
    - 点击 **Save and Deploy**
 
 3. **自定义域名**（可选）
@@ -139,7 +140,7 @@ npx serve .
 
 ## 🎯 功能特性
 
-- ✅ 产品数据库（55款GLP-1产品）
+- ✅ 产品数据库（56款GLP-1产品）
 - ✅ 交互式表格（排序、搜索、筛选）
 - ✅ 多靶点产品标识（GCG三靶点⭐）
 - ✅ 中国专区（红色高亮）
@@ -186,5 +187,5 @@ MIT License - 自由使用和修改
 
 ---
 
-**数据最后更新**: 2026年4月17日  
+**数据最后更新**: 2026年7月2日  
 **司美格鲁肽中国专利到期**: 2026年3月20日

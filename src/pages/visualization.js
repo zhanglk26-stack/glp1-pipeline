@@ -15,7 +15,7 @@ const TARGET_DEFINITIONS = [
 ];
 
 const VIS_CONFIG = {
-  margin: { top: 60, right: 40, bottom: 120, left: 100 },
+  margin: { top: 60, right: 76, bottom: 120, left: 100 },
   bubbleMinRadius: 4,
   bubbleMaxRadius: 12,
   colors: {
@@ -257,7 +257,12 @@ function showDetailModal(product) {
       <div class="flex justify-between items-center"><span class="text-sm text-slate-500">作用靶点</span><span class="font-semibold text-slate-900">${escapeHtml((product.targets || []).join(' + '))}</span></div>
       <div class="flex justify-between items-center"><span class="text-sm text-slate-500">给药途径</span><span class="font-semibold text-slate-900">${escapeHtml(product.administration || '-')}</span></div>
       <div class="border-t pt-4"><div class="text-sm text-slate-500 mb-2">最新进展</div><p class="text-sm text-slate-700">${escapeHtml(product.latest_update || '-')}</p></div>
-      ${product.news?.length ? `<div class="border-t pt-4"><div class="text-sm text-slate-500 mb-2">相关新闻</div><div class="space-y-2">${product.news.slice(0, 3).map((n) => `<a href="${sanitizeUrl(n.url)}" target="_blank" rel="noopener noreferrer" class="block text-sm text-blue-600 hover:underline">${escapeHtml(n.title)}</a>`).join('')}</div></div>` : ''}
+      ${product.news?.length ? `<div class="border-t pt-4"><div class="text-sm text-slate-500 mb-2">相关新闻</div><div class="space-y-2">${product.news.slice(0, 3).map((n) => {
+        const safeUrl = sanitizeUrl(n.url);
+        return safeUrl !== '#'
+          ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="block text-sm text-blue-600 hover:underline">${escapeHtml(n.title)}</a>`
+          : `<div class="block text-sm text-slate-600">${escapeHtml(n.title)}</div>`;
+      }).join('')}</div></div>` : ''}
     </div>`;
   document.getElementById('detailModal').classList.remove('hidden');
 }

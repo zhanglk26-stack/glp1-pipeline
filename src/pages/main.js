@@ -250,14 +250,19 @@ function showNewsModal(productId) {
   if (!product.news || product.news.length === 0) {
     content.innerHTML = '<div class="py-12 text-center text-slate-400">暂无相关新闻进展</div>';
   } else {
-    content.innerHTML = product.news.map((n) => `
-<a href="${sanitizeUrl(n.url)}" target="_blank" rel="noopener noreferrer" class="block p-4 border border-slate-100 rounded-xl hover:bg-slate-50 transition-all hover:border-blue-200">
+    content.innerHTML = product.news.map((n) => {
+      const safeUrl = sanitizeUrl(n.url);
+      const isValidLink = safeUrl !== '#';
+      const inner = `
   <h4 class="font-bold text-slate-900 mb-2">${escapeHtml(n.title)}</h4>
   <div class="flex items-center text-xs text-slate-400">
     <span class="mr-3 font-semibold text-blue-500">${escapeHtml(n.source || '新闻来源')}</span>
     <span>${escapeHtml(n.date || '')}</span>
-  </div>
-</a>`).join('');
+  </div>`;
+      return isValidLink
+        ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="block p-4 border border-slate-100 rounded-xl hover:bg-slate-50 transition-all hover:border-blue-200">${inner}</a>`
+        : `<div class="block p-4 border border-slate-100 rounded-xl bg-slate-50/60">${inner}</div>`;
+    }).join('');
   }
 
   document.getElementById('newsModal').classList.remove('hidden');

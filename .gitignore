@@ -44,4 +44,6 @@ node_modules/
 css/tailwind.css
 tmpclaude-*
 static/data/
+static/_headers
+static/_redirects
 dist/

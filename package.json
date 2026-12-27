@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "mkdir -p static/data && cp -r data/* static/data/ && cp favicon.ico static/ 2>/dev/null || true",
+    "prebuild": "node scripts/prebuild.mjs",
     "dev": "npm run prebuild && vite",
     "build": "npm run prebuild && vite build",
     "preview": "vite preview",

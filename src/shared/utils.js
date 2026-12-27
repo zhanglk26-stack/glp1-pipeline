@@ -15,6 +15,7 @@ export function escapeHtml(value) {
 export function sanitizeUrl(value) {
   const url = String(value || '').trim();
   if (!/^https?:\/\//i.test(url)) return '#';
+  if (url.includes('...') || /\(mock\)/i.test(url)) return '#';
   return encodeURI(url);
 }
 

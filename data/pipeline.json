@@ -4,7 +4,6 @@
     "last_updated": "2026-07-02",
     "total_products": 56,
     "search_period": "2026年4月最新",
-    "lastUpdated": "2026-04-17",
     "dataSource": "Public clinical trial registries, FDA, NMPA, company announcements"
   },
   "products": [
@@ -33,7 +32,7 @@
       "news": [
         {
           "title": "诺和诺德与Vivtex达成21亿美元合作，攻克下一代口服药物递送技术",
-          "url": "https://www.21jingji.com/article/20260225/herald/1c4c... (mock)",
+          "url": "",
           "date": "2026-02-25",
           "source": "21世纪经济报道"
         },
@@ -125,7 +124,7 @@
       "news": [
         {
           "title": "玛仕度肽9mg剂量Phase III研究成果发表于《Med》，展现强效减重与代谢获益",
-          "url": "https://www.36kr.com/p/20260331... (mock)",
+          "url": "",
           "date": "2026-03-31",
           "source": "36氪"
         },
@@ -2139,7 +2138,7 @@
       "news": [
         {
           "title": "乐普医疗MWN101启动对比司美格鲁肽治疗T2D的II期临床研究",
-          "url": "https://www.eastmoney.com/a/20260310...",
+          "url": "",
           "date": "2026-03-10",
           "source": "东方财富网"
         }
@@ -2172,7 +2171,7 @@
       "news": [
         {
           "title": "诺和诺德公布三靶点激动剂UBT251最新临床进展，对标行业基准",
-          "url": "https://www.biopharm.com/news/202603...",
+          "url": "",
           "date": "2026-03-15",
           "source": "BioPharma"
         }
