@@ -1,493 +1,771 @@
-// China GLP-1 Competitive Flame Atlas (Home Page)
+// China GLP-1 Market Homepage — Landscape & Share + 2024–2029E Timeline
 import '../../css/style.css';
 import '../../css/flame.css';
 import { mountSiteShell } from '../shared/site-shell.js';
 import { escapeHtml, sanitizeUrl } from '../shared/utils.js';
 
-const state = {
-  data: null,
-  indication: 'all', // all | obesity | diabetes
-  scope: 'all', // all | approved
-  mobileColumn: 'all', // all | single_inject | dual_inject | next_gen | oral
-  highlightedCol: null,
+const CAMP_META = {
+  novo: { label: '诺和诺德', color: '#e07a5f' },
+  lilly: { label: '礼来', color: '#d4a359' },
+  china: { label: '中国原研', color: '#7d9b8a' },
+  other: { label: '其他跨国', color: '#7d9b8a' },
 };
 
-function initEmberCanvas() {
-  const canvas = document.getElementById('emberCanvas');
-  if (!canvas) return;
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+const NEUTRAL_COLOR = '#6f665d';
 
-  let width = 0;
-  let height = 0;
-  let embers = [];
-  let rafId = 0;
+const LANES = [
+  { id: 'novo', label: '诺和诺德', color: '#e07a5f' },
+  { id: 'lilly', label: '礼来', color: '#d4a359' },
+  { id: 'china', label: '中国原研', color: '#7d9b8a' },
+  { id: 'other', label: '其他跨国', color: '#7d9b8a' },
+];
 
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+const YEARS = [
+  { year: 2024, label: '2024' },
+  { year: 2025, label: '2025' },
+  { year: 2026, label: '2026' },
+  { year: 2027, label: '2027E' },
+  { year: 2028, label: '2028E+' },
+];
 
-  function spawnEmber(randomY = false) {
-    return {
-      x: Math.random() * width,
-      y: randomY ? Math.random() * height : height + 10 + Math.random() * 40,
-      radius: 1 + Math.random() * 2.4,
-      speedY: 0.25 + Math.random() * 0.72,
-      driftX: (Math.random() - 0.5) * 0.36,
-      alpha: 0.16 + Math.random() * 0.52,
-      hue: 16 + Math.random() * 34, // lava red-orange to amber gold
-      phase: Math.random() * Math.PI * 2,
-    };
-  }
+const FILTER_LABELS = {
+  all: '全部重点',
+  duopoly: '只看礼来 vs 诺和',
+  oral: '口服线',
+  nextgen: '新靶点 · 强数据',
+};
 
-  function setup() {
-    resize();
-    const count = width < 640 ? 22 : 42;
-    embers = Array.from({ length: count }, () => spawnEmber(true));
-  }
+const KIND_MAP = {
+  approval: { done: '获批', expected: '预期获批' },
+  launch: { done: '上市', expected: '预期上市' },
+  nrdl: { done: '医保', expected: '预期医保' },
+  data: { done: '数据', expected: '预期读出' },
+  nda: { done: 'NDA / 申报', expected: '预期 NDA' },
+  milestone: { done: '节点', expected: '预期节点' },
+};
 
-  function drawFrame() {
-    ctx.clearRect(0, 0, width, height);
-    for (let i = 0; i < embers.length; i += 1) {
-      const e = embers[i];
-      e.y -= e.speedY;
-      e.x += e.driftX + Math.sin(e.phase + e.y * 0.012) * 0.2;
-      if (e.y < -16 || e.x < -16 || e.x > width + 16) {
-        embers[i] = spawnEmber(false);
-        continue;
-      }
-      const fadeTop = Math.min(1, e.y / (height * 0.35));
-      const a = e.alpha * fadeTop;
-      const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.radius * 3.4);
-      g.addColorStop(0, `hsla(${e.hue + 14}, 100%, 84%, ${a})`);
-      g.addColorStop(0.4, `hsla(${e.hue}, 96%, 56%, ${a * 0.65})`);
-      g.addColorStop(1, `hsla(${e.hue - 8}, 90%, 40%, 0)`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, e.radius * 3.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    if (!reduced) {
-      rafId = window.requestAnimationFrame(drawFrame);
-    }
-  }
+const BENCHMARK_SEMA = 15;
+const BENCHMARK_TIRZ = 22.5;
+const BENCHMARK_MAX = 30;
 
-  setup();
-  drawFrame();
+const state = {
+  data: null,
+  productMap: new Map(),
+  view: 'share',
+  filter: 'all',
+  shareDim: 'product',
+  shareScope: 'overall',
+  shareHighlight: null, // { key, scope, dim, camp, ids, label }
+  watchOpen: null, // null = auto, boolean = user choice
+  drawerOpen: false,
+  lastFocus: null,
+};
 
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      resize();
-      if (reduced) drawFrame();
-    }, 150);
-  });
-
-  window.addEventListener('beforeunload', () => {
-    if (rafId) window.cancelAnimationFrame(rafId);
-  });
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, Number(value) || 0));
 }
 
+function yearIndex(year) {
+  const y = Number(year) || 2024;
+  if (y <= 2024) return 0;
+  if (y === 2025) return 1;
+  if (y === 2026) return 2;
+  if (y === 2027) return 3;
+  return 4;
+}
+
+function passesFilter(p) {
+  if (!p) return false;
+  if (state.filter === 'all') return true;
+  if (state.filter === 'duopoly') return p.camp === 'novo' || p.camp === 'lilly';
+  if (state.filter === 'oral') return p.route === 'oral';
+  if (state.filter === 'nextgen') return p.tier === 'nextgen';
+  return true;
+}
+
+function eventPassesFilter(event) {
+  if (state.filter === 'all') return true;
+  const p = state.productMap.get(event.productId);
+  if (state.filter === 'duopoly') return event.lane === 'novo' || event.lane === 'lilly';
+  if (state.filter === 'oral') return p?.route === 'oral';
+  if (state.filter === 'nextgen') return p?.tier === 'nextgen';
+  return true;
+}
+
+function isCardHighlighted(p) {
+  const h = state.shareHighlight;
+  if (!h) return false;
+  if (Array.isArray(h.ids) && h.ids.includes(p.id)) return true;
+  if (h.camp && p.camp === h.camp) return true;
+  return false;
+}
+
+/* ─── KPIs ─── */
 function renderKpis(data) {
-  const container = document.getElementById('flameKpis');
-  if (!container || !data?.kpis) return;
+  const container = document.getElementById('glpKpis');
+  if (!container || !Array.isArray(data.kpis)) return;
 
-  const approvedCount = (data.products || []).filter((p) => p.market_status === 'approved').length;
-  const totalCount = (data.products || []).length;
-
-  container.innerHTML = data.kpis.map((kpi) => {
-    let val = kpi.value;
-    if (kpi.id === 'approved_china') val = `${approvedCount} 席`;
-    if (kpi.id === 'tracked_players') val = `${totalCount} 席`;
-    const widthPct = Math.max(24, Math.min(100, Number(kpi.heat) || 60));
-
-    return `
-<article class="flame-kpi-card">
-  <div class="flame-kpi-line" style="width:${widthPct}%"></div>
-  <div class="flame-kpi-top">
-    <span class="flame-kpi-label">${escapeHtml(kpi.label)}</span>
-    <span class="flame-kpi-badge">${escapeHtml(kpi.badge)}</span>
+  container.innerHTML = data.kpis.map((kpi) => `
+<article class="glp-kpi-card">
+  <div class="glp-kpi-top">
+    <span class="glp-kpi-label">${escapeHtml(kpi.label)}</span>
+    <span class="glp-kpi-badge">${escapeHtml(kpi.badge)}</span>
   </div>
-  <div class="flame-kpi-value flame-tabular">${escapeHtml(val)}</div>
-  <p class="flame-kpi-sub">${escapeHtml(kpi.sub)}</p>
-</article>`;
+  <div class="glp-kpi-value glp-tabular">${escapeHtml(kpi.value)}</div>
+  <p class="glp-kpi-sub">${escapeHtml(kpi.sub)}</p>
+</article>`).join('');
+}
+
+/* ─── Share panel ─── */
+function getCurrentShare() {
+  const scopes = state.data?.shareScenarios?.scopes || {};
+  const scope = scopes[state.shareScope] || scopes.overall;
+  if (!scope) return { scope: null, segments: [] };
+  const segments = state.shareDim === 'camp' ? scope.by_camp : scope.by_product;
+  return { scope, segments: segments || [] };
+}
+
+function syncShareControls() {
+  document.querySelectorAll('[data-share-dim]').forEach((btn) => {
+    const active = btn.getAttribute('data-share-dim') === state.shareDim;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  document.querySelectorAll('[data-share-scope]').forEach((btn) => {
+    const active = btn.getAttribute('data-share-scope') === state.shareScope;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function renderSharePanel() {
+  const barEl = document.getElementById('glpShareBar');
+  const legendEl = document.getElementById('glpShareLegend');
+  const subtitleEl = document.getElementById('shareSubtitle');
+  const noteEl = document.getElementById('glpShareNote');
+  const disclaimerEl = document.getElementById('glpShareDisclaimer');
+  if (!barEl || !legendEl || !state.data?.shareScenarios) return;
+
+  syncShareControls();
+  const { scope, segments } = getCurrentShare();
+  if (!scope) return;
+
+  if (subtitleEl) {
+    subtitleEl.textContent = `${scope.subtitle} · ${state.shareDim === 'camp' ? '按阵营' : '按产品'}`;
+  }
+
+  const selectedSeg = state.shareHighlight
+    ? segments.find((s) => s.id === state.shareHighlight.key)
+    : null;
+
+  barEl.innerHTML = segments.map((seg) => {
+    const color = seg.camp ? CAMP_META[seg.camp].color : NEUTRAL_COLOR;
+    const selected = selectedSeg && selectedSeg.id === seg.id;
+    const dimmed = Boolean(state.shareHighlight) && !selected;
+    const showLabel = seg.pct >= 11;
+    const label = `${seg.label} ${seg.range}`;
+    return `<button type="button" class="glp-share-seg ${seg.camp ? '' : 'is-neutral'} ${selected ? 'is-selected' : ''} ${dimmed ? 'is-dimmed' : ''}" style="flex:${seg.pct} 1 0%;background:${color}" data-share-seg="${escapeHtml(seg.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${showLabel ? escapeHtml(seg.label) : ''}</button>`;
   }).join('');
-}
 
-function renderEvolution(data) {
-  const curveEl = document.getElementById('flameCurve');
-  const gridEl = document.getElementById('flameWaveGrid');
-  if (!data?.evolution_waves) return;
+  legendEl.innerHTML = segments.map((seg) => {
+    const color = seg.camp ? CAMP_META[seg.camp].color : NEUTRAL_COLOR;
+    const selected = selectedSeg && selectedSeg.id === seg.id;
+    return `<button type="button" class="glp-legend-btn ${selected ? 'is-selected' : ''}" data-share-seg="${escapeHtml(seg.id)}" aria-pressed="${selected}">
+  <span class="glp-legend-swatch" style="background:${color}" aria-hidden="true"></span>
+  <span>${escapeHtml(seg.label)}</span>
+  <span class="glp-legend-range glp-tabular">${escapeHtml(seg.range)}</span>
+</button>`;
+  }).join('');
 
-  if (curveEl) {
-    curveEl.innerHTML = `
-<svg class="flame-curve-svg" viewBox="0 0 1200 136" preserveAspectRatio="xMidYMid meet" role="img" aria-label="GLP-1 四大浪潮减重天花板与商业节奏演进曲线">
-  <defs>
-    <linearGradient id="flameStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#dc2626"/>
-      <stop offset="36%" stop-color="#f97316"/>
-      <stop offset="68%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#fb923c"/>
-    </linearGradient>
-    <linearGradient id="flameAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#dc2626" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="flameGlow" x="-10%" y="-40%" width="120%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <line x1="60" y1="108" x2="1140" y2="108" stroke="rgba(249,115,22,0.18)" stroke-dasharray="4 6"/>
-  <line x1="60" y1="70" x2="1140" y2="70" stroke="rgba(249,115,22,0.14)" stroke-dasharray="4 6"/>
-  <line x1="60" y1="32" x2="1140" y2="32" stroke="rgba(250,204,21,0.18)" stroke-dasharray="4 6"/>
-  <text x="52" y="112" text-anchor="end" fill="#c69f7d" font-size="11">10%</text>
-  <text x="52" y="74" text-anchor="end" fill="#c69f7d" font-size="11">20%</text>
-  <text x="52" y="36" text-anchor="end" fill="#fde68a" font-size="11">30%</text>
-  <path d="M160 88 C290 88, 340 60, 470 59 C600 58, 650 31, 780 31 C860 31, 900 80, 1040 82 L1040 120 L160 120 Z" fill="url(#flameAreaGrad)"/>
-  <path d="M160 88 C290 88, 340 60, 470 59 C600 58, 650 31, 780 31" fill="none" stroke="url(#flameStrokeGrad)" stroke-width="4" stroke-linecap="round" filter="url(#flameGlow)"/>
-  <path d="M780 31 C865 31, 915 82, 1040 82" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.85"/>
-  <g>
-    <circle cx="160" cy="88" r="7" fill="#dc2626" stroke="#fef08a" stroke-width="2"/>
-    <text x="160" y="74" text-anchor="middle" fill="#fed7aa" font-size="12" font-weight="700">~15% 单靶</text>
-    <text x="160" y="126" text-anchor="middle" fill="#c69f7d" font-size="11">2009–2026 基盘</text>
-  </g>
-  <g>
-    <circle cx="470" cy="59" r="8" fill="#f97316" stroke="#fef08a" stroke-width="2"/>
-    <text x="470" y="44" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">22.5% 双靶</text>
-    <text x="470" y="126" text-anchor="middle" fill="#c69f7d" font-size="11">2024–2027 主升浪</text>
-  </g>
-  <g>
-    <circle cx="780" cy="31" r="9.5" fill="#facc15" stroke="#ffffff" stroke-width="2"/>
-    <text x="780" y="17" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="800">28.9% 三靶/复方巅峰</text>
-    <text x="780" y="126" text-anchor="middle" fill="#fde68a" font-size="11">2026–2028+ 破限</text>
-  </g>
-  <g>
-    <circle cx="1040" cy="82" r="7.5" fill="#fb923c" stroke="#fef08a" stroke-width="2"/>
-    <text x="1040" y="68" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">11–16.6% 口服</text>
-    <text x="1040" y="126" text-anchor="middle" fill="#c69f7d" font-size="11">便利性破局新赛道</text>
-  </g>
-</svg>`;
+  if (noteEl) {
+    noteEl.textContent = selectedSeg
+      ? `${selectedSeg.note} 已高亮下方对应卡片，再次点击任意段可取消。`
+      : scope.note;
   }
-
-  if (gridEl) {
-    gridEl.innerHTML = data.evolution_waves.map((wave) => `
-<button type="button" class="flame-wave-card" data-jump-col="${escapeHtml(wave.id)}">
-  <div class="flame-wave-top">
-    <span class="flame-wave-badge">${escapeHtml(wave.wave)} · ${escapeHtml(wave.launch_window)}</span>
-    <span>${escapeHtml(wave.subtitle)}</span>
-  </div>
-  <div class="flame-wave-name">
-    <span>${escapeHtml(wave.title)}</span>
-    <span class="flame-wave-ceiling flame-tabular">${escapeHtml(wave.ceiling_label)}</span>
-  </div>
-  <div class="flame-wave-bar-track">
-    <div class="flame-wave-bar-fill" style="width:${Number(wave.share_bar) || 60}%;background:linear-gradient(90deg, ${escapeHtml(wave.color)}, #fef08a)"></div>
-  </div>
-  <p class="flame-wave-summary">${escapeHtml(wave.summary)}</p>
-</button>`).join('');
-
-    gridEl.querySelectorAll('[data-jump-col]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const colId = btn.getAttribute('data-jump-col');
-        if (!colId) return;
-        state.highlightedCol = colId;
-        if (window.innerWidth < 1100) {
-          state.mobileColumn = colId;
-        }
-        renderMobileTabs();
-        renderMatrix();
-        const targetCol = document.querySelector(`[data-col-id="${colId}"]`);
-        if (targetCol) {
-          targetCol.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        window.setTimeout(() => {
-          if (state.highlightedCol === colId) {
-            state.highlightedCol = null;
-            document.querySelector(`[data-col-id="${colId}"]`)?.classList.remove('is-highlighted');
-          }
-        }, 2000);
-      });
-    });
+  if (disclaimerEl) {
+    disclaimerEl.textContent = `${state.data.shareScenarios.disclaimer} 口径更新：${state.data.shareScenarios.updated}。`;
   }
 }
 
-function getFilteredProducts() {
-  const all = state.data?.products || [];
-  return all.filter((p) => {
-    if (state.scope === 'approved' && p.market_status !== 'approved') return false;
-    if (state.indication !== 'all' && !(p.indications || []).includes(state.indication)) return false;
-    return true;
-  });
+function toggleShareHighlight(segId) {
+  const { segments } = getCurrentShare();
+  const seg = segments.find((s) => s.id === segId);
+  if (!seg) return;
+  const same = state.shareHighlight
+    && state.shareHighlight.key === segId
+    && state.shareHighlight.scope === state.shareScope
+    && state.shareHighlight.dim === state.shareDim;
+  if (same) {
+    state.shareHighlight = null;
+  } else {
+    state.shareHighlight = {
+      key: segId,
+      scope: state.shareScope,
+      dim: state.shareDim,
+      camp: seg.camp || null,
+      ids: seg.productIds || [],
+      label: seg.label,
+    };
+    const matchesWatch = state.data.products.some(
+      (p) => p.tier === 'watch' && isCardHighlighted(p),
+    );
+    if (matchesWatch) state.watchOpen = true;
+  }
+  renderSharePanel();
+  renderShareCards();
 }
 
-function renderMobileTabs() {
-  const host = document.getElementById('flameMobileTabs');
-  if (!host || !state.data?.columns) return;
-
-  const tabs = [
-    { id: 'all', label: '全部' },
-    ...state.data.columns.map((c) => ({ id: c.id, label: c.shortLabel || c.title })),
-  ];
-
-  host.innerHTML = tabs.map((t) => `
-<button type="button" class="flame-mobile-tab ${state.mobileColumn === t.id ? 'is-active' : ''}" data-mobile-col="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`).join('');
-
-  host.querySelectorAll('[data-mobile-col]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.mobileColumn = btn.getAttribute('data-mobile-col') || 'all';
-      renderMobileTabs();
-      renderMatrix();
-    });
-  });
+/* ─── Cards ─── */
+function getGroupProducts(group) {
+  return (state.data?.products || [])
+    .filter((p) => p.home_group === group && passesFilter(p))
+    .sort((a, b) => (a.home_order || 99) - (b.home_order || 99));
 }
 
-function getBadgeClass(badge) {
-  if (badge === 'disclosure') return 'badge-disclosure';
-  if (badge === 'launch') return 'badge-launch';
-  if (badge === 'pipeline') return 'badge-pipeline';
-  return 'badge-estimate';
+function renderCardBar(p) {
+  if (p.tier === 'hero' && p.scale_bar) {
+    const pct = clamp(p.scale_bar.pct, 2, 100);
+    return `<div class="glp-bar-wrap">
+  <div class="glp-bar-track" aria-hidden="true"><span class="glp-bar-fill" style="width:${pct}%"></span></div>
+  <div class="glp-bar-label">${escapeHtml(p.scale_bar.label)}</div>
+</div>`;
+  }
+  if (p.tier !== 'nextgen') return '';
+
+  if (typeof p.efficacy_pct === 'number') {
+    const width = clamp((p.efficacy_pct / BENCHMARK_MAX) * 100, 2, 100);
+    let vsText = '低于司美基准 ~15%';
+    if (p.efficacy_pct > BENCHMARK_TIRZ) vsText = '超越替尔泊肽基准 ~22.5%';
+    else if (p.efficacy_pct >= 21) vsText = '逼近替尔泊肽基准 ~22.5%';
+    else if (p.efficacy_pct > BENCHMARK_SEMA) vsText = '超越司美基准 ~15%，仍低于替尔泊肽 ~22.5%';
+    return `<div class="glp-bar-wrap">
+  <div class="glp-bar-track" aria-hidden="true">
+    <span class="glp-bar-fill" style="width:${width}%"></span>
+    <span class="glp-bar-ref" style="left:50%"></span>
+    <span class="glp-bar-ref" style="left:75%"></span>
+  </div>
+  <div class="glp-bar-label">${escapeHtml(vsText)}</div>
+</div>`;
+  }
+
+  return `<div class="glp-bar-wrap">
+  <div class="glp-bar-track is-pending" aria-hidden="true">
+    <span class="glp-bar-ref" style="left:50%"></span>
+    <span class="glp-bar-ref" style="left:75%"></span>
+  </div>
+  <div class="glp-bar-label">减重峰值待读出 · 虚线为司美 ~15% / 替尔泊肽 ~22.5% 基准</div>
+</div>`;
 }
 
-function renderCard(p, rankNumber) {
-  const heat = Math.max(12, Math.min(100, Number(p.heat_score) || 45));
-  const heatRatio = (heat / 100).toFixed(2);
-  const isPipeline = p.market_status === 'pipeline';
-  const isHot = heat >= 80 && !isPipeline;
-  const isCool = heat < 28 && !isPipeline;
-  const isTop = rankNumber <= 2;
-  const tagsHtml = (p.tags || []).slice(0, 2)
-    .map((t) => `<span class="flame-tag">${escapeHtml(t)}</span>`)
-    .join('');
+function renderCard(p) {
+  const camp = CAMP_META[p.camp] || CAMP_META.china;
+  const highlighted = isCardHighlighted(p);
+  const muted = Boolean(state.shareHighlight) && !highlighted;
+  const cardMetric = p.card_metric || {
+    value: p.metric_primary || '',
+    unit: p.metric_unit || '',
+    note: p.metric_secondary || '',
+  };
 
-  return `
-<button type="button" class="flame-card ${isHot ? 'is-hot' : ''} ${isCool ? 'is-cool' : ''} ${isPipeline ? 'is-pipeline' : ''}" style="--heat-ratio:${heatRatio}" data-product-id="${escapeHtml(p.id)}" aria-label="查看 ${escapeHtml(p.name)} 详情">
-  <div class="flame-card-row-top">
-    <span class="flame-rank ${isTop ? 'is-top' : ''} flame-tabular">${isPipeline ? 'P' : '#'}${rankNumber}</span>
-    <span class="flame-launch-date">${escapeHtml(p.launch_label)}</span>
-  </div>
-  <div class="flame-card-title-row">
-    <h4 class="flame-card-name">${escapeHtml(p.name)}</h4>
-    <span class="flame-data-badge ${getBadgeClass(p.data_badge)}">${escapeHtml(p.data_badge_label)}</span>
-  </div>
-  <p class="flame-card-brand">${escapeHtml(p.brand)} · ${escapeHtml(p.company)}</p>
-  <div class="flame-card-metric-box">
-    <span class="flame-metric-primary flame-tabular">${escapeHtml(p.metric_primary)}</span>
-    <span class="flame-metric-unit">${escapeHtml(p.metric_unit)}</span>
-  </div>
-  <p class="flame-metric-secondary">${escapeHtml(p.metric_secondary)}</p>
-  <div class="flame-energy-track" aria-hidden="true">
-    <div class="flame-energy-fill" style="width:${heat}%"></div>
-  </div>
-  <div class="flame-card-foot">
-    <div class="flame-tags">${tagsHtml}</div>
-    <span class="flame-card-arrow" aria-hidden="true">详情 →</span>
-  </div>
+  return `<button type="button" class="glp-card ${highlighted ? 'is-highlighted' : ''} ${muted ? 'is-muted' : ''}" data-product-id="${escapeHtml(p.id)}" data-camp="${escapeHtml(p.camp)}" aria-label="查看 ${escapeHtml(p.name)} 详情">
+  <span class="glp-card-top">
+    <span class="glp-camp-dot" style="background:${camp.color}" aria-hidden="true"></span>
+    <span class="glp-card-name">${escapeHtml(p.name)}</span>
+    <span class="glp-card-status">${escapeHtml(p.status_label || '')}</span>
+  </span>
+  <span class="glp-card-company">${escapeHtml(p.company)}${p.brand ? ` · ${escapeHtml(p.brand)}` : ''}</span>
+  <span class="glp-card-metric">
+    <span class="glp-card-metric-value glp-tabular">${escapeHtml(cardMetric.value)}</span>
+    <span class="glp-card-metric-unit">${escapeHtml(cardMetric.unit)}</span>
+  </span>
+  <span class="glp-card-note">${escapeHtml(cardMetric.note)}</span>
+  ${renderCardBar(p)}
+  <span class="glp-card-foot">
+    <span class="glp-card-window">${escapeHtml(p.launch_label || '')}</span>
+    <span class="glp-card-arrow" aria-hidden="true">详情 →</span>
+  </span>
 </button>`;
 }
 
-function renderMatrix() {
-  const grid = document.getElementById('flameMatrixGrid');
-  if (!grid || !state.data?.columns) return;
+function fillGroup(gridId, group, emptyMessage = '') {
+  const grid = document.getElementById(gridId);
+  if (!grid) return { count: 0, grid: null };
+  const items = getGroupProducts(group);
+  const head = grid.previousElementSibling;
+  grid.hidden = false;
+  grid.innerHTML = items.map(renderCard).join('');
+  if (items.length > 0) {
+    if (head && head.classList.contains('glp-group-head')) head.hidden = false;
+  } else {
+    if (head && head.classList.contains('glp-group-head')) head.hidden = true;
+    if (emptyMessage) {
+      grid.innerHTML = `<div class="glp-empty">${escapeHtml(emptyMessage)}</div>`;
+    } else {
+      grid.hidden = true;
+    }
+  }
+  return { count: items.length, grid };
+}
 
-  const filtered = getFilteredProducts();
+function applyWatchVisibility(watchCount) {
+  const toggle = document.getElementById('watchToggle');
+  const panel = document.getElementById('watchPanel');
+  const label = document.getElementById('watchToggleLabel');
+  const icon = document.querySelector('.glp-watch-icon');
+  const section = document.querySelector('.glp-watch');
+  if (!toggle || !panel || !label) return;
 
-  grid.innerHTML = state.data.columns.map((col) => {
-    const colProducts = filtered
-      .filter((p) => p.column === col.id)
-      .sort((a, b) => (a.rank_order || 99) - (b.rank_order || 99));
+  if (section) section.hidden = watchCount === 0;
+  if (watchCount === 0) {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    label.textContent = '展开二线原研与追赶观察（0 款）';
+    if (icon) icon.textContent = '+';
+    return;
+  }
 
-    const approved = colProducts.filter((p) => p.market_status === 'approved');
-    const pipeline = colProducts.filter((p) => p.market_status === 'pipeline');
-    const hiddenMobile = state.mobileColumn !== 'all' && state.mobileColumn !== col.id;
-    const highlighted = state.highlightedCol === col.id;
+  const open = Boolean(state.watchOpen);
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  label.textContent = `${open ? '收起' : '展开'}二线原研与追赶观察（${watchCount} 款）`;
+  if (icon) icon.textContent = open ? '−' : '+';
+}
 
-    let bodyHtml = '';
+function renderShareCards() {
+  if (!state.data) return;
 
-    if (approved.length > 0) {
-      bodyHtml += `<div class="flame-tier-divider">已上市 · 市场份额 / 销售额</div>`;
-      bodyHtml += `<div class="flame-card-stack">${approved.map((p, idx) => renderCard(p, idx + 1)).join('')}</div>`;
-    } else if (state.scope === 'approved') {
-      bodyHtml += `
-<div class="flame-tier-divider">已上市 · 市场份额 / 销售额</div>
-<div class="flame-empty-card">
-  该赛道中国大陆暂未有产品上市<br/>
-  ${col.id === 'next_gen' ? '（CagriSema 已于 2026.12 美国获批，切换「全部梯队」查看冲刺阵列）' : '请切换筛选条件查看其他产品'}
+  const heroMainCount = (state.data.products || [])
+    .filter((p) => (p.tier === 'hero') && passesFilter(p)).length;
+  const nextgenMainCount = (state.data.products || [])
+    .filter((p) => (p.tier === 'nextgen') && passesFilter(p)).length;
+  const watchCount = (state.data.products || [])
+    .filter((p) => (p.tier === 'watch') && passesFilter(p)).length;
+
+  // auto-open watch panel when filter leaves few main cards and watch matches exist
+  if (state.watchOpen === null) {
+    state.watchOpen = state.filter !== 'all' && watchCount > 0 && (heroMainCount + nextgenMainCount) < 3;
+  }
+
+  const injectEmpty = state.filter === 'all'
+    ? ''
+    : `「${FILTER_LABELS[state.filter]}」筛选下暂无注射三强匹配，切换筛选查看。`;
+  const oralEmpty = state.filter === 'all'
+    ? ''
+    : `「${FILTER_LABELS[state.filter]}」筛选下暂无口服双雄匹配，切换筛选查看。`;
+  const r1 = fillGroup('heroInjectGrid', 'inject_trio', injectEmpty);
+  const r2 = fillGroup('heroOralGrid', 'oral_duo', oralEmpty);
+  if (r1.count === 0 && r2.count === 0) {
+    r1.grid.hidden = false;
+    r2.grid.hidden = true;
+    r1.grid.innerHTML = `<div class="glp-empty">「${escapeHtml(FILTER_LABELS[state.filter])}」筛选下无在售主角匹配，请查看下方「下一代破局者」或切换筛选。</div>`;
+  }
+
+  const g1 = fillGroup('nextgenGlobalGrid', 'nextgen_global');
+  const g2 = fillGroup('nextgenChinaGrid', 'nextgen_china');
+  if (g1.count === 0 && g2.count === 0) {
+    g1.grid.hidden = false;
+    g1.grid.innerHTML = state.filter === 'oral'
+      ? '<div class="glp-empty">「口服线」筛选下下一代破局者暂无主展示品种；口服二线（HRS-7535 / HDM1002 / BGM0504 口服片）已在下方折叠区展开，另有 Orforglipron 与口服司美格鲁肽在售。</div>'
+      : `<div class="glp-empty">「${escapeHtml(FILTER_LABELS[state.filter])}」筛选下暂无匹配的下一代破局者。</div>`;
+  }
+
+  const watchGrid = document.getElementById('watchPanel');
+  if (watchGrid) {
+    const watchItems = getGroupProducts('watch');
+    watchGrid.innerHTML = watchItems.map(renderCard).join('');
+  }
+  applyWatchVisibility(watchCount);
+
+  const heroesCount = document.getElementById('heroesCount');
+  if (heroesCount) {
+    const totalHero = (state.data.products || []).filter((p) => p.tier === 'hero').length;
+    heroesCount.textContent = `当前显示 ${r1.count + r2.count} / ${totalHero} 款`;
+  }
+  const nextgenCount = document.getElementById('nextgenCount');
+  if (nextgenCount) {
+    const totalNextgen = (state.data.products || []).filter((p) => p.tier === 'nextgen').length;
+    nextgenCount.textContent = `当前显示 ${g1.count + g2.count} / ${totalNextgen} 款`;
+  }
+  updateFilterSummary();
+}
+
+/* ─── Timeline ─── */
+function renderTimeline() {
+  const host = document.getElementById('glpTimeline');
+  if (!host || !state.data?.timelineEvents) return;
+
+  const events = state.data.timelineEvents
+    .filter(eventPassesFilter)
+    .slice()
+    .sort((a, b) => String(a.dateLabel).localeCompare(String(b.dateLabel), 'zh-CN'));
+
+  if (events.length === 0) {
+    host.innerHTML = '<div class="glp-empty" style="border:0;padding:30px 16px">该筛选下暂无时间轴节点。</div>';
+    updateFilterSummary();
+    return;
+  }
+
+  const activeLanes = LANES
+    .map((lane) => ({ ...lane, events: events.filter((e) => e.lane === lane.id) }))
+    .filter((lane) => lane.events.length > 0);
+
+  const headHtml = `<div class="glp-tl-row glp-tl-head">
+  <div class="glp-tl-lane">公司泳道</div>
+  ${YEARS.map((y) => `<div class="glp-tl-year">${escapeHtml(y.label)}</div>`).join('')}
 </div>`;
-    }
 
-    if (pipeline.length > 0 && state.scope === 'all') {
-      bodyHtml += `<div class="flame-tier-divider is-pipeline">冲刺上市 · 未来梯队</div>`;
-      bodyHtml += `<div class="flame-card-stack">${pipeline.map((p, idx) => renderCard(p, idx + 1)).join('')}</div>`;
-    }
+  const rowsHtml = activeLanes.map((lane) => {
+    const cells = YEARS.map((y, idx) => {
+      const cellEvents = lane.events.filter((e) => yearIndex(e.year) === idx);
+      if (cellEvents.length === 0) {
+        return `<div class="glp-tl-cell" data-year="${y.label}"><span class="glp-tl-empty" aria-hidden="true">—</span></div>`;
+      }
+      const nodes = cellEvents.map((ev) => {
+        const kind = (KIND_MAP[ev.type] || KIND_MAP.milestone)[ev.status === 'expected' ? 'expected' : 'done'];
+        const label = `${ev.dateLabel} ${kind}：${ev.title}`;
+        return `<button type="button" class="glp-tl-node" data-event-id="${escapeHtml(ev.id)}" data-product-id="${escapeHtml(ev.productId)}" data-status="${escapeHtml(ev.status)}" style="--camp-color:${lane.color}" aria-label="${escapeHtml(label)}">
+  <span class="glp-tl-dot ${ev.status === 'expected' ? 'is-expected' : ''}" aria-hidden="true"></span>
+  <span class="glp-tl-node-body">
+    <span class="glp-tl-node-kicker">${escapeHtml(ev.dateLabel)} · ${escapeHtml(kind)}</span>
+    <span class="glp-tl-node-title">${escapeHtml(ev.title)}</span>
+  </span>
+</button>`;
+      }).join('');
+      return `<div class="glp-tl-cell" data-year="${y.label}">${nodes}</div>`;
+    }).join('');
 
-    const insightHtml = col.insight_text ? `
-<div class="flame-col-insight">
-  <div class="flame-col-insight-box">
-    <h4 class="flame-col-insight-title">◆ ${escapeHtml(col.insight_title || '赛道研判')}</h4>
-    <p class="flame-col-insight-text">${escapeHtml(col.insight_text)}</p>
-    ${col.insight_link ? `<a href="${escapeHtml(col.insight_link)}" class="flame-col-insight-link">${escapeHtml(col.insight_cta || '查看更多 →')}</a>` : ''}
-  </div>
-</div>` : '';
-
-    return `
-<section class="flame-column ${hiddenMobile ? 'is-hidden-mobile' : ''} ${highlighted ? 'is-highlighted' : ''}" data-col-id="${escapeHtml(col.id)}" style="--col-accent:${escapeHtml(col.accent)};--col-accent-soft:${escapeHtml(col.accentSoft)};--col-glow:${escapeHtml(col.glow)}">
-  <div class="flame-col-head">
-    <div class="flame-col-head-top">
-      <h3 class="flame-col-title">${escapeHtml(col.title)}</h3>
-      <span class="flame-col-count flame-tabular">${approved.length} 上市 / ${colProducts.length} 席</span>
-    </div>
-    <p class="flame-col-sub">${escapeHtml(col.subtitle)}</p>
-    <span class="flame-col-trend">${escapeHtml(col.trendTag)}</span>
-  </div>
-  ${bodyHtml}
-  ${insightHtml}
-</section>`;
+    return `<div class="glp-tl-row glp-tl-lane-row" data-lane="${escapeHtml(lane.id)}">
+  <div class="glp-tl-lane"><span class="glp-tl-lane-dot" style="background:${lane.color}" aria-hidden="true"></span><span class="glp-tl-lane-label">${escapeHtml(lane.label)}</span><span class="glp-tl-count">${lane.events.length}</span></div>
+  ${cells}
+</div>`;
   }).join('');
 
-  grid.querySelectorAll('[data-product-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-product-id');
-      if (id) openDetailModal(id);
-    });
+  host.innerHTML = headHtml + rowsHtml;
+
+  host.querySelectorAll('.glp-tl-node').forEach((node) => {
+    const eventId = node.getAttribute('data-event-id');
+    const ev = state.data.timelineEvents.find((e) => e.id === eventId);
+    if (!ev) return;
+    node.addEventListener('click', () => openDrawer(ev.productId));
+    node.addEventListener('mouseenter', () => showTooltip(ev, node));
+    node.addEventListener('mouseleave', hideTooltip);
+    node.addEventListener('focusin', () => showTooltip(ev, node));
+    node.addEventListener('focusout', hideTooltip);
   });
 
-  const counterEl = document.getElementById('matrixFilterSummary');
-  if (counterEl) {
-    const approvedCount = filtered.filter((p) => p.market_status === 'approved').length;
-    const pipelineCount = filtered.filter((p) => p.market_status === 'pipeline').length;
-    counterEl.textContent = `当前展示 ${filtered.length} 席（已上市 ${approvedCount} · 冲刺梯队 ${pipelineCount}）`;
+  updateFilterSummary();
+}
+
+/* ─── Tooltip ─── */
+function showTooltip(ev, anchor) {
+  const tip = document.getElementById('glpTooltip');
+  if (!tip || state.drawerOpen) return;
+  const expected = ev.status === 'expected';
+  tip.innerHTML = `<span class="glp-tooltip-title">${escapeHtml(ev.dateLabel)} · ${escapeHtml(ev.title)}${expected ? '（预期）' : ''}</span><span class="glp-tooltip-note">${escapeHtml(ev.note)}</span>`;
+  tip.hidden = false;
+
+  const rect = anchor.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  let top = rect.top - tipRect.height - 8;
+  if (top < 8) top = Math.min(window.innerHeight - tipRect.height - 8, rect.bottom + 8);
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(Math.max(8, top))}px`;
+}
+
+function hideTooltip() {
+  const tip = document.getElementById('glpTooltip');
+  if (tip) tip.hidden = true;
+}
+
+/* ─── Filter summary ─── */
+function updateFilterSummary() {
+  const el = document.getElementById('glpFilterSummary');
+  if (!el || !state.data) return;
+  if (state.view === 'timeline') {
+    const total = state.data.timelineEvents.length;
+    const shown = state.data.timelineEvents.filter(eventPassesFilter).length;
+    el.textContent = `时间轴显示 ${shown} / ${total} 个节点 · ${FILTER_LABELS[state.filter]}`;
+  } else {
+    const all = state.data.products || [];
+    const mainTotal = all.filter((p) => p.tier === 'hero' || p.tier === 'nextgen').length;
+    const mainShown = all.filter((p) => (p.tier === 'hero' || p.tier === 'nextgen') && passesFilter(p)).length;
+    const watchShown = all.filter((p) => p.tier === 'watch' && passesFilter(p)).length;
+    el.textContent = `主展示 ${mainShown} / ${mainTotal} 款 · 二线观察 ${watchShown} 款 · ${FILTER_LABELS[state.filter]}`;
   }
 }
 
+/* ─── Drawer ─── */
+function renderDrawerBody(p) {
+  const camp = CAMP_META[p.camp] || CAMP_META.china;
+  const routeLabel = p.route === 'oral' ? '口服' : '注射';
+  const hasPct = typeof p.efficacy_pct === 'number';
+  const width = hasPct ? clamp((p.efficacy_pct / BENCHMARK_MAX) * 100, 2, 100) : 0;
+
+  const benchHtml = `<section>
+  <h3 class="glp-drawer-section-label">临床减重数据 vs 现有双王基准</h3>
+  <div class="glp-bench">
+    <div class="glp-bench-head">
+      <span class="glp-bench-value glp-tabular">${hasPct ? `-${escapeHtml(String(p.efficacy_pct))}%` : '—'}</span>
+      <span class="glp-bench-label">${escapeHtml(p.efficacy_metric_label || (hasPct ? '减重峰值' : '公开峰值待读出'))}</span>
+    </div>
+    <div class="glp-bench-track ${hasPct ? '' : 'is-pending'}" aria-hidden="true">
+      ${hasPct ? `<span class="glp-bar-fill" style="width:${width}%;background:${camp.color}"></span>` : ''}
+      <span class="glp-bar-ref" style="left:${(BENCHMARK_SEMA / BENCHMARK_MAX) * 100}%"></span>
+      <span class="glp-bar-ref" style="left:${(BENCHMARK_TIRZ / BENCHMARK_MAX) * 100}%"></span>
+    </div>
+    <div class="glp-bench-scale"><span>0%</span><span>司美 ~15%</span><span>替尔泊肽 ~22.5%</span><span>30%</span></div>
+    <p class="glp-bench-note">${escapeHtml(p.efficacy_highlight || '')} 基准：司美格鲁肽 STEP 68 周 ~15%，替尔泊肽 52 周 ~22.5%；不同试验周期与人群不可直接横向比较，仅供量级参考。</p>
+  </div>
+</section>`;
+
+  const timelineHtml = (p.timeline || []).length
+    ? `<section>
+  <h3 class="glp-drawer-section-label">中 / 美关键里程碑</h3>
+  <ul class="glp-drawer-timeline">${p.timeline.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+</section>`
+    : '';
+
+  const sourcesHtml = (p.sources || [])
+    .map((s) => ({ label: s.label, url: sanitizeUrl(s.url) }))
+    .filter((s) => s.url !== '#')
+    .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="glp-drawer-source"><span>${escapeHtml(s.label)}</span><span class="glp-drawer-source-arrow" aria-hidden="true">↗</span></a>`)
+    .join('');
+
+  return `<div class="glp-drawer-facts">
+  <div class="glp-drawer-fact"><span class="glp-drawer-fact-label">靶点</span><span class="glp-drawer-fact-value">${escapeHtml(p.targets || '—')}</span></div>
+  <div class="glp-drawer-fact"><span class="glp-drawer-fact-label">阶段 / 状态</span><span class="glp-drawer-fact-value">${escapeHtml(p.status_label || '—')}</span></div>
+  <div class="glp-drawer-fact"><span class="glp-drawer-fact-label">给药</span><span class="glp-drawer-fact-value">${escapeHtml(routeLabel)}</span></div>
+</div>
+${benchHtml}
+${timelineHtml}
+<section>
+  <h3 class="glp-drawer-section-label">份额口径说明</h3>
+  <p class="glp-drawer-text">${escapeHtml(p.share_note || '')}</p>
+</section>
+<section>
+  <h3 class="glp-drawer-section-label">对当前三强格局的冲击点</h3>
+  <p class="glp-drawer-text">${escapeHtml(p.impact_note || p.efficacy_highlight || '')}</p>
+</section>
+${sourcesHtml ? `<section><h3 class="glp-drawer-section-label">公开核验来源</h3><div class="glp-drawer-sources">${sourcesHtml}</div></section>` : ''}`;
+}
+
+function openDrawer(productId) {
+  const p = state.productMap.get(productId);
+  const drawer = document.getElementById('glpDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const campEl = document.getElementById('drawerCamp');
+  const titleEl = document.getElementById('drawerTitle');
+  const subEl = document.getElementById('drawerSub');
+  const bodyEl = document.getElementById('drawerBody');
+  const actionsEl = document.getElementById('drawerActions');
+  if (!p || !drawer || !backdrop || !campEl || !titleEl || !subEl || !bodyEl || !actionsEl) return;
+
+  hideTooltip();
+  state.lastFocus = document.activeElement;
+  const camp = CAMP_META[p.camp] || CAMP_META.china;
+
+  const campCompany = p.company && p.company !== camp.label
+    ? `${camp.label} · ${p.company}`
+    : camp.label;
+  campEl.innerHTML = `<span class="glp-camp-dot" style="background:${camp.color}" aria-hidden="true"></span><span>${escapeHtml(campCompany)}</span>`;
+  titleEl.textContent = p.name;
+  subEl.textContent = [p.brand, p.targets].filter(Boolean).join(' · ');
+  bodyEl.innerHTML = renderDrawerBody(p);
+  bodyEl.scrollTop = 0;
+  actionsEl.innerHTML = `<a href="/pipeline" class="glp-btn glp-btn-primary">前往 /pipeline 查看全量 56 款 →</a><a href="/competitor-analysis" class="glp-btn glp-btn-secondary">深度竞品对标</a>`;
+  drawer.style.setProperty('--camp-color', camp.color);
+
+  state.drawerOpen = true;
+  backdrop.hidden = false;
+  document.body.style.overflow = 'hidden';
+  window.requestAnimationFrame(() => {
+    if (!state.drawerOpen) return;
+    backdrop.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.focus({ preventScroll: true });
+  });
+}
+
+function closeDrawer() {
+  if (!state.drawerOpen) return;
+  const drawer = document.getElementById('glpDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  state.drawerOpen = false;
+  backdrop?.classList.remove('is-open');
+  drawer?.classList.remove('is-open');
+  drawer?.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  window.setTimeout(() => {
+    if (!state.drawerOpen && backdrop) backdrop.hidden = true;
+  }, 220);
+  if (state.lastFocus && typeof state.lastFocus.focus === 'function') {
+    state.lastFocus.focus({ preventScroll: true });
+  }
+  state.lastFocus = null;
+}
+
+/* ─── Views / filters ─── */
+function setView(view) {
+  state.view = view === 'timeline' ? 'timeline' : 'share';
+  document.querySelectorAll('[data-view]').forEach((tab) => {
+    const active = tab.getAttribute('data-view') === state.view;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+    panel.hidden = panel.getAttribute('data-view-panel') !== state.view;
+  });
+  hideTooltip();
+  if (state.view === 'timeline') {
+    renderTimeline();
+  } else {
+    renderSharePanel();
+    renderShareCards();
+  }
+  updateFilterSummary();
+}
+
+function setFilter(filter) {
+  state.filter = FILTER_LABELS[filter] ? filter : 'all';
+  state.shareHighlight = null;
+  state.watchOpen = null;
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    const active = btn.getAttribute('data-filter') === state.filter;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  if (state.view === 'timeline') {
+    renderTimeline();
+  } else {
+    renderSharePanel();
+    renderShareCards();
+  }
+  updateFilterSummary();
+}
+
+/* ─── Sources ─── */
 function renderSources(data) {
-  const host = document.getElementById('flameSourcesList');
-  if (!host || !data?.sources_summary) return;
+  const host = document.getElementById('glpSourcesList');
+  if (!host || !Array.isArray(data.sources_summary)) return;
 
   host.innerHTML = data.sources_summary.map((s) => {
     const safeUrl = sanitizeUrl(s.url);
-    return `
-<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="flame-source-link">
-  <span class="flame-source-name">${escapeHtml(s.name)} ↗</span>
-  <span class="flame-source-scope">${escapeHtml(s.scope)}</span>
+    if (safeUrl === '#') {
+      return `<div class="glp-source-link"><span class="glp-source-name">${escapeHtml(s.name)}</span><span class="glp-source-scope">${escapeHtml(s.scope)}</span></div>`;
+    }
+    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="glp-source-link">
+  <span class="glp-source-name">${escapeHtml(s.name)} ↗</span>
+  <span class="glp-source-scope">${escapeHtml(s.scope)}</span>
 </a>`;
   }).join('');
 }
 
-function openDetailModal(productId) {
-  const p = (state.data?.products || []).find((item) => item.id === productId);
-  const backdrop = document.getElementById('flameModalBackdrop');
-  const titleEl = document.getElementById('flameModalTitle');
-  const subEl = document.getElementById('flameModalSub');
-  const bodyEl = document.getElementById('flameModalBody');
-  if (!p || !backdrop || !titleEl || !subEl || !bodyEl) return;
+/* ─── Event bindings ─── */
+function bindEvents() {
+  // View tabs
+  document.querySelectorAll('[data-view]').forEach((tab) => {
+    tab.addEventListener('click', () => setView(tab.getAttribute('data-view')));
+  });
 
-  titleEl.textContent = p.name;
-  subEl.textContent = `${p.brand} · ${p.company} · ${p.targets}`;
+  // Filter chips
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
+  });
 
-  const timelineHtml = (p.timeline || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
-  const sourcesHtml = (p.sources || []).map((s) => {
-    const safeUrl = sanitizeUrl(s.url);
-    if (safeUrl === '#') return '';
-    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="flame-source-link"><span class="flame-source-name">${escapeHtml(s.label)} ↗</span></a>`;
-  }).join('');
-
-  bodyEl.innerHTML = `
-<div class="flame-modal-metric-panel">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-    <span class="flame-modal-label" style="margin:0">${escapeHtml(p.launch_label)}</span>
-    <span class="flame-data-badge ${getBadgeClass(p.data_badge)}">${escapeHtml(p.data_badge_label)}</span>
-  </div>
-  <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
-    <span class="flame-metric-primary flame-tabular" style="font-size:28px">${escapeHtml(p.metric_primary)}</span>
-    <span class="flame-metric-unit" style="font-size:13px">${escapeHtml(p.metric_unit)}</span>
-  </div>
-  <p class="flame-metric-secondary" style="margin-top:6px;font-size:13px">${escapeHtml(p.metric_secondary)}</p>
-  <div class="flame-energy-track" style="margin-top:12px">
-    <div class="flame-energy-fill" style="width:${Math.max(12, Math.min(100, Number(p.heat_score) || 45))}%"></div>
-  </div>
-</div>
-
-<div>
-  <div class="flame-modal-label">核心临床亮点</div>
-  <p class="flame-modal-text">${escapeHtml(p.efficacy_highlight)}</p>
-</div>
-
-<div>
-  <div class="flame-modal-label">市场份额与数据口径说明</div>
-  <p class="flame-modal-text">${escapeHtml(p.share_note)}</p>
-</div>
-
-${timelineHtml ? `<div><div class="flame-modal-label">中/美关键里程碑</div><ul class="flame-timeline">${timelineHtml}</ul></div>` : ''}
-
-${sourcesHtml ? `<div><div class="flame-modal-label">公开核验来源</div><div style="display:flex;flex-direction:column;gap:8px">${sourcesHtml}</div></div>` : ''}
-
-<div class="flame-modal-actions">
-  <a href="/pipeline" class="flame-btn-primary">前往全部 56 款管线库 →</a>
-  <a href="/competitor-analysis" class="flame-btn-secondary">查看深度竞品对标</a>
-</div>`;
-
-  backdrop.classList.remove('is-hidden');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeDetailModal() {
-  const backdrop = document.getElementById('flameModalBackdrop');
-  if (!backdrop) return;
-  backdrop.classList.add('is-hidden');
-  document.body.style.overflow = '';
-}
-
-function bindFiltersAndModal() {
-  document.querySelectorAll('[data-indication]').forEach((btn) => {
+  // Share dimension / scope
+  document.querySelectorAll('[data-share-dim]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.indication = btn.getAttribute('data-indication') || 'all';
-      document.querySelectorAll('[data-indication]').forEach((el) => {
-        el.classList.toggle('is-active', el === btn);
-      });
-      renderMatrix();
+      const dim = btn.getAttribute('data-share-dim') === 'camp' ? 'camp' : 'product';
+      if (state.shareDim === dim) return;
+      state.shareDim = dim;
+      state.shareHighlight = null;
+      renderSharePanel();
+      renderShareCards();
+    });
+  });
+  document.querySelectorAll('[data-share-scope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const scope = btn.getAttribute('data-share-scope');
+      if (!state.data?.shareScenarios?.scopes?.[scope] || state.shareScope === scope) return;
+      state.shareScope = scope;
+      state.shareHighlight = null;
+      renderSharePanel();
+      renderShareCards();
     });
   });
 
-  document.querySelectorAll('[data-scope]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.scope = btn.getAttribute('data-scope') || 'all';
-      document.querySelectorAll('[data-scope]').forEach((el) => {
-        el.classList.toggle('is-active', el === btn);
-      });
-      renderMatrix();
-    });
+  // Share bar & legend segment clicks (delegated)
+  const handleShareClick = (e) => {
+    const segBtn = e.target.closest('[data-share-seg]');
+    if (!segBtn) return;
+    toggleShareHighlight(segBtn.getAttribute('data-share-seg'));
+  };
+  document.getElementById('glpShareBar')?.addEventListener('click', handleShareClick);
+  document.getElementById('glpShareLegend')?.addEventListener('click', handleShareClick);
+
+  // Card clicks (delegated)
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.glp-card[data-product-id]');
+    if (!card) return;
+    openDrawer(card.getAttribute('data-product-id'));
   });
 
-  document.getElementById('flameModalClose')?.addEventListener('click', closeDetailModal);
-  document.getElementById('flameModalBackdrop')?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) closeDetailModal();
+  // Watch toggle
+  document.getElementById('watchToggle')?.addEventListener('click', () => {
+    const panel = document.getElementById('watchPanel');
+    const isOpen = panel ? !panel.hidden : false;
+    state.watchOpen = !isOpen;
+    const watchCount = (state.data?.products || [])
+      .filter((p) => p.tier === 'watch' && passesFilter(p)).length;
+    applyWatchVisibility(watchCount);
   });
+
+  // Drawer close
+  document.getElementById('drawerClose')?.addEventListener('click', closeDrawer);
+  document.getElementById('drawerBackdrop')?.addEventListener('click', closeDrawer);
+
+  // Keyboard: Esc + drawer focus trap
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDetailModal();
+    if (e.key === 'Escape') {
+      if (state.drawerOpen) closeDrawer();
+      else hideTooltip();
+      return;
+    }
+    if (e.key === 'Tab' && state.drawerOpen) {
+      const drawer = document.getElementById('glpDrawer');
+      if (!drawer) return;
+      const focusables = Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === drawer)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
+
+  // Hide tooltip on scroll
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+  document.querySelector('.glp-timeline-scroll')?.addEventListener('scroll', hideTooltip, { passive: true });
 }
 
 async function init() {
   mountSiteShell();
-  initEmberCanvas();
-  bindFiltersAndModal();
+  bindEvents();
 
   try {
     const resp = await fetch('/data/china-market.json');
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     state.data = data;
+    state.productMap = new Map((data.products || []).map((p) => [p.id, p]));
 
     const updatedEl = document.getElementById('heroLastUpdated');
     if (updatedEl) updatedEl.textContent = data?.metadata?.last_updated || '2026-12-27';
@@ -495,15 +773,16 @@ async function init() {
     if (footerUpdated) footerUpdated.textContent = data?.metadata?.last_updated || '2026-12-27';
 
     renderKpis(data);
-    renderEvolution(data);
-    renderMobileTabs();
-    renderMatrix();
+    renderSharePanel();
+    renderShareCards();
     renderSources(data);
+    setView('share');
   } catch (err) {
     console.error('Failed to load china-market.json:', err);
-    const grid = document.getElementById('flameMatrixGrid');
+    const grid = document.getElementById('heroInjectGrid');
     if (grid) {
-      grid.innerHTML = '<div class="flame-empty-card" style="grid-column:1/-1;padding:32px">市场数据加载失败，请刷新页面重试。</div>';
+      grid.hidden = false;
+      grid.innerHTML = '<div class="glp-empty">市场数据加载失败，请刷新页面重试。</div>';
     }
   }
 }

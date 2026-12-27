@@ -11,6 +11,30 @@
 
 **部署地址**: `https://glp1.zlkai.cn`
 
+## 🏠 首页：三分天下与下一代破局（v2 精简重构）
+
+首页 `/` 不再平铺 30 款产品，而是聚焦原研与强数据管线，按 4 个层级组织（共 18 款，其余仿制与老一代药物统一收进 `/pipeline`）：
+
+| 层级 | 数量 | 品种 |
+|------|------|------|
+| 在售主角 · 注射三强 | 3 | 司美格鲁肽注射液（诺和诺德）、替尔泊肽（礼来）、玛仕度肽（信达） |
+| 在售主角 · 口服双雄 | 2 | 口服司美格鲁肽（诺和诺德）、Orforglipron（礼来 · 穆优达®） |
+| 下一代破局者 · 跨国巨头核心 | 5 | Retatrutide、CagriSema、Amycretin、UBT251、MariTide / AMG133 |
+| 下一代破局者 · 国产强数据双靶 | 3 | RAY1225、HRS9531 瑞普泊肽、BGM0504 |
+| 二线原研与追赶观察（默认折叠） | 5 | 埃诺格鲁肽、Survodutide、HRS-7535、HDM1002、BGM0504 口服片剂 |
+| 首页移除（仅保留在 `/pipeline`） | 12 | 司美格鲁肽仿制群、利拉鲁肽、度拉糖肽、洛塞那肽、贝那鲁肽、维培那肽、艾塞那肽/利司那肽、GZR18 等 |
+
+核心交互：
+
+- **视图切换**：`格局与份额`（默认）/ `竞品时间轴 (2024–2029E)`。
+- **堆叠份额比例条**：支持 `按产品`（司美格鲁肽 / 替尔泊肽 / 玛仕度肽 / 其他原研）与 `按阵营`（诺和诺德 / 礼来 / 国产原研）切换，以及 `整体 / 减重 / 降糖` 三种口径；点击任意段或图例即可高亮下方对应卡片。所有比例均为区间测算，并标注「基于公开财报与行业测算区间，仅供趋势参考」。
+- **在售主角**：按「注射三强」「口服双雄」分组，卡片以克制单色细横条呈现相对规模与放量阶段。
+- **下一代破局者**：细横条对比临床减重峰值（0–30% 刻度），背景绘制司美格鲁肽 ~15% 与替尔泊肽 ~22.5% 两条虚线基准；未披露峰值的品种标注「待读出」。
+- **竞品时间轴**：横轴 `2024 / 2025 / 2026 / 2027E / 2028E+`，纵轴 `诺和诺德 / 礼来 / 中国原研 / 其他跨国` 四条泳道；实心圆点表示已发生，空心圆点表示预期节点；悬停显示简述，点击打开详情。
+- **极简筛选条**：`全部重点 / 只看礼来 vs 诺和 / 口服线 / 新靶点·强数据`，与当前视图联动。
+- **右侧详情抽屉**：展示阵营、靶点、阶段、临床数据 vs 双王基准、中/美里程碑、份额口径说明、对三强格局的冲击点、真实来源外链与 `/pipeline` 入口；支持 Esc、遮罩点击关闭与焦点循环。
+- **视觉**：深炭黑暖底 `#0c0907 → #120e0b`，扁平卡片 `#171310`（hover `#1e1915`）与 `1px solid rgba(255,255,255,0.08)` 细边框，仅保留三种阵营色（诺和 `#e07a5f` / 礼来 `#d4a359` / 中国原研及其他 `#7d9b8a`），去渐变、去霓虹、去粒子。
+
 ## 📊 数据覆盖
 
 | 指标 | 数值 |
@@ -91,7 +115,7 @@
 
 ```
 glp1-pipeline/
-├── index.html               # 新首页：中国 GLP-1 市场竞争 · 燃脂火焰图谱
+├── index.html               # 首页：三分天下与下一代破局（格局与份额 + 2024–2029E 时间轴）
 ├── pipeline.html            # 完整数据库：56 款管线筛选/排序/详情（/pipeline）
 ├── competitor-analysis.html # 玛仕度肽竞品分析（/competitor-analysis）
 ├── visualization.html       # 靶点-阶段气泡矩阵（/visualization）
@@ -100,12 +124,12 @@ glp1-pipeline/
 ├── favicon.ico              # 网站图标
 ├── css/
 │   ├── style.css            # 站点通用与黑曜石主题样式
-│   └── flame.css            # 首页燃脂火焰图谱独立样式
+│   └── flame.css            # 首页独立样式（作用域限定于 .theme-flame，不影响其他页面）
 ├── src/
 │   ├── pages/               # flame.js / main.js / visualization.js / predictor.js / about.js
 │   └── shared/              # site-shell.js / constants.js / utils.js
 ├── data/
-│   ├── china-market.json    # 中国市场竞争图谱数据（含口径标识与来源）
+│   ├── china-market.json    # 中国市场竞争数据（层级/阵营/份额情景/时间轴/真实来源）
 │   ├── pipeline.json        # 56 款全局管线主数据
 │   └── predictor-profiles.json
 └── README.md
@@ -129,21 +153,19 @@ glp1-pipeline/
 ## 🛠️ 本地开发
 
 ```bash
-# 进入项目目录
-cd glp1-pipeline
-
-# 启动本地服务器（Python）
-python3 -m http.server 8080
-
-# 或使用 Node.js
-npx serve .
-
-# 访问 http://localhost:8080
+npm install
+npm test        # 运行数据与常量完整性测试
+npm run build   # prebuild 同步 data/ 到 static/ 后执行 Vite 构建，产物在 dist/
+npm run dev     # 本地开发预览
 ```
 
 ## 🎯 功能特性
 
 - ✅ 产品数据库（56款GLP-1产品）
+- ✅ 首页格局与份额比例条（按产品 / 按阵营 × 整体 / 减重 / 降糖，可点击高亮）
+- ✅ 首页 2024–2029E 竞品时间轴（四条公司泳道，实心已发生 / 空心预期）
+- ✅ 右侧详情抽屉（双王基准对比、中/美里程碑、口径说明、真实来源）
+- ✅ 极简联动筛选（全部重点 / 只看礼来 vs 诺和 / 口服线 / 新靶点·强数据）
 - ✅ 交互式表格（排序、搜索、筛选）
 - ✅ 多靶点产品标识（GCG三靶点⭐）
 - ✅ 中国专区（红色高亮）
@@ -172,6 +194,21 @@ npx serve .
 | `efficacy_data.nash` | NASH/脂肪肝相关数据 |
 | `clinical_trials` | 临床试验信息（NCT/CTR） |
 | `latest_update` | 最新里程碑节点 |
+
+### `data/china-market.json` 首页字段
+
+| 字段 | 说明 |
+|------|------|
+| `tier` | 首页层级：`hero`（5 款在售主角）/ `nextgen`（8 款下一代破局者）/ `watch`（5 款二线观察）/ `archive`（12 款仅保留在 `/pipeline`） |
+| `home_group` | 分组：`inject_trio` / `oral_duo` / `nextgen_global` / `nextgen_china` / `watch` / `archive` |
+| `camp` | 阵营：`novo`（诺和诺德）/ `lilly`（礼来）/ `china`（中国原研）/ `other`（其他跨国） |
+| `route` | 给药途径：`inject` / `oral` |
+| `card_metric` | 卡片核心数字（已上市看份额/规模与状态，在研看临床减重数据）及口径备注 |
+| `scale_bar` | 在售主角卡片细横条的相对规模/放量阶段 |
+| `efficacy_pct` / `efficacy_metric_label` | 临床减重峰值与试验口径（用于基准对比，未披露则为 `null`） |
+| `impact_note` | 对当前三强格局的冲击点研判 |
+| `shareScenarios` | 份额情景：`overall` / `obesity` / `diabetes` 三种口径 × `by_product` / `by_camp` 两种维度，`pct` 合计 100，`productIds` 关联卡片用于点击高亮 |
+| `timelineEvents` | 时间轴节点：`lane` / `productId` / `year` / `dateLabel` / `type` / `status`（`done` 实心，`expected` 空心）/ `title` / `note` |
 
 ## 🤝 贡献
 

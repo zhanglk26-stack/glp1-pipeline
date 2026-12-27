@@ -3,129 +3,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中国 GLP-1 市场竞争 · 燃脂火焰图谱 | GLP-1 Pipeline Tracker</title>
-  <meta name="description" content="一眼看懂中国 GLP-1 市场竞争格局：按单靶点、双靶点、三靶点·复方、口服四列排布，结合真实披露口径与行业测算呈现市场份额、上市节奏与减重天花板进化。">
+  <title>中国 GLP-1 市场竞争 · 三分天下与下一代破局 | GLP-1 Pipeline Tracker</title>
+  <meta name="description" content="一眼看懂中国 GLP-1 竞争格局：注射三强与口服双雄构成当下基本盘，堆叠份额比例条、2024–2029E 竞品时间轴与下一代破局者减重数据基准对比，只保留原研与强数据管线。">
   <link rel="icon" href="/favicon.ico">
-  <meta property="og:title" content="中国 GLP-1 市场竞争 · 燃脂火焰图谱">
-  <meta property="og:description" content="按单靶点、双靶点、三靶点·复方、口服四列排布中国 GLP-1 核心战场，覆盖 2025–2026 公开数据、上市时间与未来梯队。">
+  <meta property="og:title" content="中国 GLP-1 市场竞争 · 三分天下与下一代破局">
+  <meta property="og:description" content="司美格鲁肽、替尔泊肽、玛仕度肽三分天下，口服双雄接棒；份额比例条 + 2024–2029E 时间轴 + 下一代破局者临床数据基准对比。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glp1.zlkai.cn/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
-<body class="theme-flame" data-page="index" data-theme="flame" data-footer="data" data-tagline="中国 GLP-1 市场竞争 · 燃脂火焰图谱">
-  <canvas id="emberCanvas" class="flame-ember-canvas" aria-hidden="true"></canvas>
-  <div class="flame-grain" aria-hidden="true"></div>
-
+<body class="theme-flame" data-page="index" data-theme="flame" data-footer="data" data-tagline="中国 GLP-1 市场竞争 · 格局与时间轴">
   <div id="siteHeader"></div>
 
-  <main class="flame-main">
+  <main class="glp-main">
     <!-- Hero -->
-    <section class="flame-hero">
-      <div class="flame-hero-glow" aria-hidden="true"></div>
-      <div class="flame-hero-meta">
-        <span class="flame-pulse-dot" aria-hidden="true"></span>
+    <section class="glp-hero">
+      <div class="glp-hero-meta">
+        <span class="glp-status-dot" aria-hidden="true"></span>
         <span>中国市场竞争全景 · 数据截至 <strong id="heroLastUpdated">2026-12-27</strong></span>
       </div>
-      <h1 class="flame-hero-h1">
-        中国 GLP-1 市场竞争 · <span class="flame-title-gradient">燃脂图谱</span>
-      </h1>
-      <div class="flame-hero-en">China GLP-1 Competitive Flame Atlas · 2025–2026</div>
-      <p class="flame-hero-lead">
-        按单靶点注射、双靶点注射、三靶点·复方与口服四大浪潮分列排布，每列自上而下呈现市场份额与冲刺梯队，用熔岩到炽白金的能量条直击疗效天花板跃迁。
+      <h1 class="glp-hero-h1">中国 GLP-1 市场：<span class="glp-hero-em">三分天下</span>与下一代破局</h1>
+      <div class="glp-hero-en">China GLP-1 Competitive Landscape · Approved Trio, Oral Duo &amp; Next-Gen Breakthroughs</div>
+      <p class="glp-hero-lead">
+        当下市场由司美格鲁肽、替尔泊肽、玛仕度肽三分天下，口服线由诺和诺德与礼来双雄主导；首页只保留 13 款核心原研与强数据管线，仿制药与老一代药物统一收进全量管线库。
       </p>
 
-      <div id="flameKpis" class="flame-kpi-grid"></div>
+      <div id="glpKpis" class="glp-kpi-row" aria-label="市场关键指标"></div>
 
-      <div class="flame-toolbar" role="region" aria-label="市场图谱筛选条">
-        <div class="flame-toolbar-groups">
-          <div class="flame-seg-group" role="group" aria-label="适应症视角">
-            <button type="button" class="flame-seg-btn is-active" data-indication="all">全部战场</button>
-            <button type="button" class="flame-seg-btn" data-indication="obesity">减重主战场</button>
-            <button type="button" class="flame-seg-btn" data-indication="diabetes">降糖主战场</button>
+      <div class="glp-viewbar">
+        <div class="glp-view-tabs" role="tablist" aria-label="分析视图切换">
+          <button id="tabShare" type="button" class="glp-view-tab is-active" role="tab" aria-selected="true" aria-controls="viewShare" data-view="share">格局与份额</button>
+          <button id="tabTimeline" type="button" class="glp-view-tab" role="tab" aria-selected="false" aria-controls="viewTimeline" data-view="timeline">竞品时间轴 (2024–2029E)</button>
+        </div>
+        <a href="/pipeline" class="glp-viewbar-link">查看全部 56 款管线库 →</a>
+      </div>
+
+      <div id="glpFilterBar" class="glp-filterbar" role="group" aria-label="聚焦筛选">
+        <button type="button" class="glp-chip is-active" data-filter="all" aria-pressed="true">全部重点</button>
+        <button type="button" class="glp-chip" data-filter="duopoly" aria-pressed="false">只看礼来 vs 诺和</button>
+        <button type="button" class="glp-chip" data-filter="oral" aria-pressed="false">口服线</button>
+        <button type="button" class="glp-chip" data-filter="nextgen" aria-pressed="false">新靶点·强数据</button>
+        <span id="glpFilterSummary" class="glp-filter-summary" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- View 1: Landscape & Share -->
+    <section id="viewShare" class="glp-view" role="tabpanel" aria-labelledby="tabShare" data-view-panel="share">
+      <!-- Stacked share bar -->
+      <section class="glp-panel glp-share-panel" aria-labelledby="shareTitle">
+        <div class="glp-panel-head">
+          <div class="glp-panel-heading">
+            <div class="glp-kicker">格局 · 份额比例</div>
+            <h2 id="shareTitle" class="glp-h2">当前中国已上市核心格局</h2>
+            <p id="shareSubtitle" class="glp-panel-desc">2026E 中国 GLP-1 市场 · 降糖 + 减重合计</p>
           </div>
-          <div class="flame-seg-group" role="group" aria-label="展示范围">
-            <button type="button" class="flame-seg-btn is-active" data-scope="all">全部梯队（含冲刺管线）</button>
-            <button type="button" class="flame-seg-btn" data-scope="approved">仅已上市</button>
+          <div class="glp-share-controls">
+            <div class="glp-seg" role="group" aria-label="份额维度">
+              <button type="button" class="glp-seg-btn is-active" data-share-dim="product" aria-pressed="true">按产品</button>
+              <button type="button" class="glp-seg-btn" data-share-dim="camp" aria-pressed="false">按阵营</button>
+            </div>
+            <div class="glp-seg" role="group" aria-label="份额口径">
+              <button type="button" class="glp-seg-btn is-active" data-share-scope="overall" aria-pressed="true">整体</button>
+              <button type="button" class="glp-seg-btn" data-share-scope="obesity" aria-pressed="false">减重</button>
+              <button type="button" class="glp-seg-btn" data-share-scope="diabetes" aria-pressed="false">降糖</button>
+            </div>
           </div>
         </div>
-        <a href="/pipeline" class="flame-toolbar-link">查看全部 56 款管线库 →</a>
-      </div>
-    </section>
+        <div id="glpShareBar" class="glp-share-bar" role="group" aria-label="已上市核心份额堆叠比例条"></div>
+        <div id="glpShareLegend" class="glp-share-legend"></div>
+        <p id="glpShareNote" class="glp-share-note"></p>
+        <p id="glpShareDisclaimer" class="glp-share-disclaimer"></p>
+      </section>
 
-    <!-- Evolution Waves -->
-    <section class="flame-evolution" aria-labelledby="evolutionTitle">
-      <div class="flame-section-head">
+      <!-- Section 1: Approved heroes -->
+      <section class="glp-section" aria-labelledby="heroesTitle">
+        <div class="glp-section-head">
+          <div>
+            <div class="glp-kicker">01 · 当下在售主角</div>
+            <h2 id="heroesTitle" class="glp-h2">注射三强 &amp; 口服双雄</h2>
+            <p class="glp-panel-desc">三强定格局、双雄定口服；卡片横条呈现相对规模与放量阶段，单色克制不抢数字。</p>
+          </div>
+          <span id="heroesCount" class="glp-count"></span>
+        </div>
+        <div class="glp-group-head">
+          <span class="glp-group-title">注射三强</span>
+          <span class="glp-group-note">司美格鲁肽（单靶） · 替尔泊肽（GIP/GLP-1） · 玛仕度肽（GCG/GLP-1）</span>
+        </div>
+        <div id="heroInjectGrid" class="glp-cards" data-group="inject_trio"></div>
+        <div class="glp-group-head">
+          <span class="glp-group-title">口服双雄</span>
+          <span class="glp-group-note">口服司美格鲁肽（口服多肽） · Orforglipron（口服小分子）</span>
+        </div>
+        <div id="heroOralGrid" class="glp-cards" data-group="oral_duo"></div>
+      </section>
+
+      <!-- Section 2: Next-gen -->
+      <section class="glp-section" aria-labelledby="nextgenTitle">
+        <div class="glp-section-head">
+          <div>
+            <div class="glp-kicker">02 · 下一代破局者</div>
+            <h2 id="nextgenTitle" class="glp-h2">新靶点 · 强数据</h2>
+            <p class="glp-panel-desc">细横条对比临床减重峰值（0–30%），背景虚线为当前双王基准：司美格鲁肽 ~15% / 替尔泊肽 ~22.5%。</p>
+          </div>
+          <span id="nextgenCount" class="glp-count"></span>
+        </div>
+        <div class="glp-bar-legend" aria-label="减重基准线图例">
+          <span class="glp-bar-legend-item"><i class="glp-ref-swatch" style="left:50%"></i>司美格鲁肽基准 ~15%</span>
+          <span class="glp-bar-legend-item"><i class="glp-ref-swatch" style="left:75%"></i>替尔泊肽基准 ~22.5%</span>
+          <span class="glp-bar-legend-note">横条长度 = 减重峰值 / 30%</span>
+        </div>
+        <div class="glp-group-head">
+          <span class="glp-group-title">跨国 / 巨头核心</span>
+          <span class="glp-group-note">礼来 / 诺和下一代 · 新靶点 · 三靶点 / 复方 / 月制剂</span>
+        </div>
+        <div id="nextgenGlobalGrid" class="glp-cards" data-group="nextgen_global"></div>
+        <div class="glp-group-head">
+          <span class="glp-group-title">国产强数据双靶</span>
+          <span class="glp-group-note">减重 ≥19% 或进度领先的国产原研双靶</span>
+        </div>
+        <div id="nextgenChinaGrid" class="glp-cards" data-group="nextgen_china"></div>
+      </section>
+
+      <!-- Section 3: Watch list (collapsed) -->
+      <section class="glp-watch" aria-labelledby="watchTitle">
+        <h2 id="watchTitle" class="glp-visually-hidden">二线原研与追赶观察</h2>
+        <button id="watchToggle" type="button" class="glp-watch-toggle" aria-expanded="false" aria-controls="watchPanel">
+          <span id="watchToggleLabel">展开二线原研与追赶观察（5 款）</span>
+          <span class="glp-watch-icon" aria-hidden="true">+</span>
+        </button>
+        <div id="watchPanel" class="glp-cards glp-watch-panel" data-group="watch" hidden></div>
+      </section>
+
+      <div class="glp-pipeline-cta">
         <div>
-          <h2 id="evolutionTitle" class="flame-section-title">燃脂进化曲线 · 四大浪潮天花板跃迁</h2>
-          <p class="flame-section-desc">点击任意浪潮卡片可高亮定位下方对应赛道；虚线表示口服赛道以便利性与依从性重构市场维度。</p>
+          <h3 class="glp-cta-title">想看仿制药与老一代 GLP-1？</h3>
+          <p class="glp-cta-desc">首页只保留原研与强数据管线；全量 56 款产品（含司美格鲁肽仿制药、利拉鲁肽、度拉糖肽、洛塞那肽、贝那鲁肽、维培那肽、艾塞那肽 / 利司那肽、GZR18 等）在管线库中按阶段、靶点与公司筛选。</p>
         </div>
-        <span id="matrixFilterSummary" class="flame-kpi-badge">正在载入图谱...</span>
+        <a href="/pipeline" class="glp-btn glp-btn-primary">查看全量 56 款管线 →</a>
       </div>
-      <div id="flameCurve" class="flame-curve-wrap"></div>
-      <div id="flameWaveGrid" class="flame-wave-grid"></div>
     </section>
 
-    <!-- Mobile Column Switcher -->
-    <div id="flameMobileTabs" class="flame-mobile-tabs" role="tablist" aria-label="移动端赛道切换"></div>
+    <!-- View 2: Timeline -->
+    <section id="viewTimeline" class="glp-view" role="tabpanel" aria-labelledby="tabTimeline" data-view-panel="timeline" hidden>
+      <section class="glp-panel glp-timeline-panel" aria-labelledby="timelineTitle">
+        <div class="glp-panel-head">
+          <div class="glp-panel-heading">
+            <div class="glp-kicker">时间轴 · 2024 – 2029E</div>
+            <h2 id="timelineTitle" class="glp-h2">竞品关键节点时间轴</h2>
+            <p class="glp-panel-desc">四条公司泳道：诺和诺德 / 礼来 / 中国原研 / 其他跨国。悬停查看简述，点击节点打开右侧详情。</p>
+          </div>
+          <div class="glp-timeline-legend" aria-label="图例">
+            <span class="glp-legend-item"><i class="glp-legend-dot is-done" aria-hidden="true"></i>已发生</span>
+            <span class="glp-legend-item"><i class="glp-legend-dot is-expected" aria-hidden="true"></i>预期（非官方指引）</span>
+          </div>
+        </div>
+        <div class="glp-timeline-scroll" role="region" aria-label="竞品时间轴，可横向滚动" tabindex="0">
+          <div id="glpTimeline" class="glp-timeline"></div>
+        </div>
+        <p class="glp-timeline-hint">移动端可左右滑动查看完整时间轴 · 带「E」的年份窗口与空心圆点表示预期节点，非官方指引，仅供参考，不构成投资建议。</p>
+      </section>
 
-    <!-- 4-Column Flame Matrix -->
-    <section class="flame-matrix-section" aria-label="中国 GLP-1 四列竞争矩阵">
-      <div id="flameMatrixGrid" class="flame-matrix-grid"></div>
-    </section>
-
-    <!-- Methodology & Verified Sources -->
-    <section class="flame-sources" aria-labelledby="sourcesTitle">
-      <div class="flame-section-head" style="margin-bottom:4px">
+      <div class="glp-pipeline-cta">
         <div>
-          <h2 id="sourcesTitle" class="flame-section-title">数据口径与核验来源</h2>
-          <p class="flame-section-desc">严守口径透明原则：跨国药企部分金额为大中华区/中国区公司口径或全球口径，未单拆产品绝不虚构精确财报数字。</p>
+          <h3 class="glp-cta-title">需要完整 56 款产品清单？</h3>
+          <p class="glp-cta-desc">时间轴聚焦首页重点原研；仿制药、老一代药物与全部在研管线请在管线库中查看。</p>
+        </div>
+        <a href="/pipeline" class="glp-btn glp-btn-primary">查看全量 56 款管线 →</a>
+      </div>
+    </section>
+
+    <!-- Methodology & sources -->
+    <section class="glp-sources" aria-labelledby="sourcesTitle">
+      <div class="glp-section-head">
+        <div>
+          <div class="glp-kicker">口径 · 来源</div>
+          <h2 id="sourcesTitle" class="glp-h2">数据口径与核验来源</h2>
+          <p class="glp-panel-desc">严守口径透明原则：跨国药企部分金额为大中华区 / 中国区公司口径或全球口径，未单拆产品绝不虚构精确财报数字。</p>
         </div>
       </div>
 
-      <div class="flame-method-grid">
-        <div class="flame-method-item">
-          <span class="flame-data-badge badge-disclosure">公开</span>
-          <p>来自药企财报、港交所公告、NMPA/医保局公布或药智全终端公开报道。</p>
+      <div class="glp-method-grid">
+        <div class="glp-method-item">
+          <span class="glp-method-tag">公开</span>
+          <p>来自药企财报、港交所公告、NMPA / 医保局公布或药智全终端公开报道。</p>
         </div>
-        <div class="flame-method-item">
-          <span class="flame-data-badge badge-estimate">测算</span>
-          <p>源自米内网/PDB 历史份额与券商公开研报区间估算，非审计单品收入。</p>
+        <div class="glp-method-item">
+          <span class="glp-method-tag">测算</span>
+          <p>源自米内网 / PDB 历史份额与券商公开研报区间估算，非审计单品收入。</p>
         </div>
-        <div class="flame-method-item">
-          <span class="flame-data-badge badge-launch">新上市</span>
+        <div class="glp-method-item">
+          <span class="glp-method-tag">新上市</span>
           <p>2025 底至 2026 刚获批上市处于爬坡期，暂未形成完整年度拆分数据。</p>
         </div>
-        <div class="flame-method-item">
-          <span class="flame-data-badge badge-pipeline">预期</span>
-          <p>中国尚未上市之 NDA / III / II 期管线，以临床疗效亮点与预计窗口排序。</p>
+        <div class="glp-method-item">
+          <span class="glp-method-tag">预期</span>
+          <p>中国尚未上市之 NDA / III / II 期管线与时间轴上的 E 标记窗口，均非官方指引。</p>
         </div>
       </div>
 
-      <div id="flameSourcesList" class="flame-source-list"></div>
+      <div id="glpSourcesList" class="glp-source-list"></div>
     </section>
   </main>
 
   <div id="siteFooter"></div>
 
-  <!-- Detail Modal -->
-  <div id="flameModalBackdrop" class="flame-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="flameModalTitle">
-    <div class="flame-modal">
-      <div class="flame-modal-head">
-        <div>
-          <h3 id="flameModalTitle" class="flame-modal-title">产品详情</h3>
-          <p id="flameModalSub" class="flame-modal-sub"></p>
-        </div>
-        <button id="flameModalClose" type="button" class="flame-modal-close" aria-label="关闭详情弹窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+  <!-- Timeline tooltip -->
+  <div id="glpTooltip" class="glp-tooltip" role="tooltip" hidden></div>
+
+  <!-- Detail drawer -->
+  <div id="drawerBackdrop" class="glp-drawer-backdrop" hidden></div>
+  <aside id="glpDrawer" class="glp-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">
+    <div class="glp-drawer-head">
+      <div class="glp-drawer-heading">
+        <span id="drawerCamp" class="glp-drawer-camp"></span>
+        <h2 id="drawerTitle" class="glp-drawer-title">产品详情</h2>
+        <p id="drawerSub" class="glp-drawer-sub"></p>
       </div>
-      <div id="flameModalBody" class="flame-modal-body"></div>
+      <button id="drawerClose" type="button" class="glp-drawer-close" aria-label="关闭详情抽屉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
     </div>
-  </div>
+    <div id="drawerBody" class="glp-drawer-body"></div>
+    <div id="drawerActions" class="glp-drawer-actions"></div>
+  </aside>
 
   <script type="module" src="/src/pages/flame.js"></script>
 </body>

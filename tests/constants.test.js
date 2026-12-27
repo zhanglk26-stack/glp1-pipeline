@@ -76,34 +76,141 @@ describe('getCompanyType', () => {
 describe('china-market.json integrity', () => {
   const dataPath = resolve(process.cwd(), 'data/china-market.json');
   const market = JSON.parse(readFileSync(dataPath, 'utf-8'));
+  const byId = new Map(market.products.map((p) => [p.id, p]));
+  const mainTiers = ['hero', 'nextgen', 'watch'];
 
-  it('has metadata last_updated and 4 columns', () => {
+  it('has metadata last_updated and homepage focus metadata', () => {
     assert.equal(market.metadata.last_updated, '2026-12-27');
-    assert.equal(market.columns.length, 4);
-    assert.deepEqual(
-      market.columns.map((c) => c.id),
-      ['single_inject', 'dual_inject', 'next_gen', 'oral'],
-    );
+    assert.ok(market.metadata.title.includes('三分天下'));
+    assert.ok(market.metadata.home_focus.includes('/pipeline'));
+    assert.ok(Array.isArray(market.kpis) && market.kpis.length === 4);
   });
 
-  it('has valid product entries with real http(s) source URLs', () => {
-    assert.ok(market.products.length >= 25);
-    const validCols = new Set(market.columns.map((c) => c.id));
+  it('assigns every product a valid tier, camp, route and home group', () => {
+    assert.equal(market.products.length, 30);
+    const validTiers = new Set(['hero', 'nextgen', 'watch', 'archive']);
+    const validCamps = new Set(['novo', 'lilly', 'china', 'other']);
+    const validRoutes = new Set(['inject', 'oral']);
+    const validGroups = new Set([
+      'inject_trio', 'oral_duo', 'nextgen_global', 'nextgen_china', 'watch', 'archive',
+    ]);
     for (const p of market.products) {
       assert.ok(p.id && p.name && p.company, `missing identity for ${p.id}`);
-      assert.ok(validCols.has(p.column), `invalid column for ${p.id}`);
+      assert.ok(validTiers.has(p.tier), `invalid tier for ${p.id}`);
+      assert.ok(validCamps.has(p.camp), `invalid camp for ${p.id}`);
+      assert.ok(validRoutes.has(p.route), `invalid route for ${p.id}`);
+      assert.ok(validGroups.has(p.home_group), `invalid home_group for ${p.id}`);
       assert.ok(['approved', 'pipeline'].includes(p.market_status), `invalid status for ${p.id}`);
       assert.ok(p.metric_primary && p.launch_label, `missing metric/launch for ${p.id}`);
+      assert.ok(p.efficacy_highlight && p.share_note, `missing rigor copy for ${p.id}`);
+      if (mainTiers.includes(p.tier)) {
+        assert.ok(p.card_metric?.value && p.card_metric?.unit, `missing card_metric for ${p.id}`);
+        assert.ok(p.status_label && p.impact_note, `missing status/impact for ${p.id}`);
+      }
       for (const s of p.sources || []) {
         assert.match(s.url, /^https?:\/\//, `bad source URL on ${p.id}: ${s.url}`);
       }
     }
   });
 
+  it('keeps exactly 5 hero, 8 nextgen, 5 watch and leaves generics/old drugs in archive', () => {
+    assert.equal(market.products.filter((p) => p.tier === 'hero').length, 5);
+    assert.equal(market.products.filter((p) => p.tier === 'nextgen').length, 8);
+    assert.equal(market.products.filter((p) => p.tier === 'watch').length, 5);
+    assert.equal(market.products.filter((p) => p.tier === 'archive').length, 12);
+
+    const heroIds = market.products.filter((p) => p.tier === 'hero').map((p) => p.id).sort();
+    assert.deepEqual(heroIds, [
+      'mazdutide', 'oral-semaglutide', 'orforglipron', 'semaglutide-inj', 'tirzepatide',
+    ]);
+    const nextgenIds = market.products.filter((p) => p.tier === 'nextgen').map((p) => p.id).sort();
+    assert.deepEqual(nextgenIds, [
+      'amycretin-inj', 'bgm0504', 'cagrisema', 'hrs9531', 'maritide', 'ray1225', 'retatrutide', 'ubt251',
+    ]);
+    const watchIds = market.products.filter((p) => p.tier === 'watch').map((p) => p.id).sort();
+    assert.deepEqual(watchIds, ['bgm0504-oral', 'ecnoglutide', 'hdm1002', 'hrs-7535', 'survodutide']);
+
+    const removedIds = [
+      'dulaglutide', 'liraglutide', 'loxenatide', 'beinaglutide', 'pb-119',
+      'exenatide-lixi', 'sema-biosimilars', 'gzr18',
+    ];
+    for (const id of removedIds) {
+      assert.equal(byId.get(id).tier, 'archive', `${id} should stay off the homepage`);
+    }
+    for (const p of market.products.filter((item) => mainTiers.includes(item.tier))) {
+      assert.ok(!removedIds.includes(p.id), `${p.id} should not be in a homepage tier`);
+    }
+  });
+
+  it('defines shareScenarios with three scopes summing to 100 and valid product links', () => {
+    assert.ok(market.shareScenarios.disclaimer.includes('仅供趋势参考'));
+    assert.deepEqual(Object.keys(market.shareScenarios.scopes).sort(), ['diabetes', 'obesity', 'overall']);
+    for (const [scopeKey, scope] of Object.entries(market.shareScenarios.scopes)) {
+      assert.equal(scope.by_product.length, 4, `${scopeKey} by_product segments`);
+      assert.deepEqual(
+        scope.by_product.map((s) => s.label),
+        ['司美格鲁肽', '替尔泊肽', '玛仕度肽', '其他原研'],
+      );
+      assert.equal(scope.by_camp.length, 3, `${scopeKey} by_camp segments`);
+      assert.deepEqual(
+        scope.by_camp.map((s) => s.id),
+        ['novo', 'lilly', 'china'],
+      );
+      for (const dim of ['by_product', 'by_camp']) {
+        const total = scope[dim].reduce((sum, seg) => sum + seg.pct, 0);
+        assert.equal(total, 100, `${scopeKey}.${dim} should sum to 100`);
+        for (const seg of scope[dim]) {
+          assert.ok(seg.pct > 0 && seg.range.includes('%') && seg.note, `bad segment in ${scopeKey}.${dim}`);
+          assert.ok(Array.isArray(seg.productIds) && seg.productIds.length > 0);
+          for (const id of seg.productIds) {
+            assert.ok(byId.has(id), `unknown product ${id} in ${scopeKey}.${dim}`);
+          }
+        }
+      }
+    }
+  });
+
+  it('defines timelineEvents across 4 lanes and 2024–2028 windows with done and expected nodes', () => {
+    const events = market.timelineEvents;
+    assert.ok(Array.isArray(events) && events.length >= 25);
+    const ids = new Set();
+    const validLanes = new Set(['novo', 'lilly', 'china', 'other']);
+    const validTypes = new Set(['approval', 'launch', 'nrdl', 'data', 'nda', 'milestone']);
+    const years = new Set();
+    for (const ev of events) {
+      assert.ok(ev.id && !ids.has(ev.id), `duplicate/missing event id ${ev.id}`);
+      ids.add(ev.id);
+      assert.ok(validLanes.has(ev.lane), `invalid lane on ${ev.id}`);
+      assert.ok(validTypes.has(ev.type), `invalid type on ${ev.id}`);
+      assert.ok(['done', 'expected'].includes(ev.status), `invalid status on ${ev.id}`);
+      assert.ok(ev.year >= 2024 && ev.year <= 2028, `out-of-range year on ${ev.id}`);
+      assert.ok(ev.dateLabel && ev.title && ev.note, `missing copy on ${ev.id}`);
+      const product = byId.get(ev.productId);
+      assert.ok(product, `unknown product on ${ev.id}`);
+      assert.equal(ev.lane, product.camp, `lane should match product camp on ${ev.id}`);
+      years.add(ev.year);
+    }
+    assert.deepEqual([...years].sort(), [2024, 2025, 2026, 2027, 2028]);
+    for (const lane of validLanes) {
+      assert.ok(events.some((ev) => ev.lane === lane), `lane ${lane} has events`);
+    }
+    assert.ok(events.some((ev) => ev.status === 'done'));
+    assert.ok(events.some((ev) => ev.status === 'expected'));
+  });
+
   it('keeps pipeline.json at 56 products and pipeline.html present', () => {
     const pipeline = JSON.parse(readFileSync(resolve(process.cwd(), 'data/pipeline.json'), 'utf-8'));
     assert.equal(pipeline.products.length, 56);
     assert.ok(existsSync(resolve(process.cwd(), 'pipeline.html')));
+  });
+
+  it('keeps the /pipeline entry on the homepage and README', () => {
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
+    assert.ok(html.includes('href="/pipeline"'));
+    assert.ok(html.includes('56 款'));
+    const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf-8');
+    assert.ok(readme.includes('shareScenarios'));
+    assert.ok(readme.includes('timelineEvents'));
   });
 });
 
