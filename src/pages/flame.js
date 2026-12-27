@@ -162,9 +162,10 @@ function renderSharePanel() {
     const color = seg.camp ? CAMP_META[seg.camp].color : NEUTRAL_COLOR;
     const selected = selectedSeg && selectedSeg.id === seg.id;
     const dimmed = Boolean(state.shareHighlight) && !selected;
-    const showLabel = seg.pct >= 11;
+    const showLabel = seg.pct >= 6;
+    const wideLabel = seg.pct >= 20;
     const label = `${seg.label} ${seg.range}`;
-    return `<button type="button" class="glp-share-seg ${seg.camp ? '' : 'is-neutral'} ${selected ? 'is-selected' : ''} ${dimmed ? 'is-dimmed' : ''}" style="flex:${seg.pct} 1 0%;background:${color}" data-share-seg="${escapeHtml(seg.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${showLabel ? escapeHtml(seg.label) : ''}</button>`;
+    return `<button type="button" class="glp-share-seg ${seg.camp ? '' : 'is-neutral'} ${selected ? 'is-selected' : ''} ${dimmed ? 'is-dimmed' : ''}" style="flex:${seg.pct} 1 0%;background:${color}" data-share-seg="${escapeHtml(seg.id)}" data-wide="${wideLabel}" aria-pressed="${selected}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${showLabel ? escapeHtml(seg.label) : ''}</button>`;
   }).join('');
 
   legendEl.innerHTML = segments.map((seg) => {
